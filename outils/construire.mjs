@@ -59,7 +59,7 @@ for (const f of QJA.fiches) {
 <main>
 <div class="bande haut" style="background:${c.c}"><div class="col"><div class="barre"><a class="rond" href="${P2}${v ? '' : 'numero/'}" aria-label="${v ? 'Ouvrir l’appli' : 'Tous les numéros'}">${svg('arrow-left', 26)}</a>${v ? `<button class="fuir" onclick="location.replace('${P2}#liste')">Quitter vite</button>` : ''}</div>${hero(f)}</div></div>
 ${corps(f, contact)}
-${deps}<section class="suite"><a class="bt grand" href="${P2}">Ouvrir l’appli, gratuite</a><h2>${c.t}</h2><div class="rows">${memes.map(x => ligne(x, `../${x.slug}/`)).join('')}</div></section>
+${deps}<section class="suite"><a class="bt grand" href="${P2}"${v ? '' : ' target="_blank" rel="noopener"'}>Ouvrir l’appli, gratuite</a><h2>${c.t}</h2><div class="rows">${memes.map(x => ligne(x, `../${x.slug}/`)).join('')}</div></section>
 </main>
 ${pied(P2)}
 ${f.secret ? '' : compteur(P2, 'lu()')}
@@ -67,7 +67,7 @@ ${f.sansPub ? '' : PUB}
 </body></html>
 `);
 }
-const nav = p => `<header><nav class="nav"><a class="marque" href="${p}presentation/"><img src="${p}logo.svg" alt="" width="42" height="42">${NOM}</a><a class="bt" href="${p}">Ouvrir l’appli</a></nav></header>`;
+const nav = p => `<header><nav class="nav"><a class="marque" href="${p}presentation/"><img src="${p}logo.svg" alt="" width="42" height="42">${NOM}</a><a class="bt" href="${p}" target="_blank" rel="noopener">Ouvrir l’appli</a></nav></header>`;
 ecrit('numero/index.html', tete({ t: 'Numéros d’urgence et numéros utiles en France : la liste', d: `Les numéros d’urgence et ${QJA.fiches.length} situations du quotidien, avec le prix et les horaires : 15, 17, 18, 112, 114, 3919, 3114, gaz, carte volée, arnaque…`, u: 'numero/', p: '../' }) + `<body class="toutes">
 <aside id="urg" aria-label="Numéros d’urgence">${urgences()}</aside>
 <main class="col home"><h1 style="font-size:31px;line-height:1.05">Tous les numéros</h1>
@@ -110,11 +110,11 @@ const DP = 'Le bon numéro à appeler selon la situation, avec le prix, les hora
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: NOM, url: SITE, applicationCategory: 'UtilitiesApplication', operatingSystem: 'iOS, Android, navigateur web', inLanguage: 'fr', description: DP, image: `${SITE}og-image.png`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 ecrit('presentation/index.html', tete({ t: 'Quel numéro appeler ? L’appli gratuite Qui j’appelle ?', d: DP, u: 'presentation/', p: '../', extra: `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n<link rel="stylesheet" href="pres.css?v=${V}">\n` }) + `<body class="page pres">${nav('../')}
 <main>
-<section class="une"><div class="l"><div><h1>Vous dites ce qui se passe, l’appli dit qui appeler.</h1><p>Odeur de gaz, carte volée, conjoint violent, chien perdu : le bon numéro, son prix, ses horaires et les premiers gestes.</p><a class="bt grand" href="../">Ouvrir l’appli</a><p class="petit">Gratuite, sans compte, sans rien télécharger.</p></div><img class="tel" src="../img/accueil.webp" width="780" height="1500" alt="Accueil de l’appli : numéros d’urgence en haut, puis des cases de couleur"></div></section>
+<section class="une"><div class="l"><div><h1>Vous dites ce qui se passe, l’appli dit qui appeler.</h1><p>Odeur de gaz, carte volée, conjoint violent, chien perdu : le bon numéro, son prix, ses horaires et les premiers gestes.</p><a class="bt grand" href="../" target="_blank" rel="noopener">Ouvrir l’appli</a><p class="petit">Gratuite, sans compte, sans rien télécharger.</p></div><img class="tel" src="../img/accueil.webp" width="780" height="1500" alt="Accueil de l’appli : numéros d’urgence en haut, puis des cases de couleur"></div></section>
 <section class="cases"><div class="l"><h2>${QJA.fiches.length} situations, ${QJA.cats.length} couleurs</h2><nav class="cats">${QJA.cats.map(c => `<a href="../numero/#${c.k}" style="background:${c.c}">${svg(c.ic, 54)}<span>${c.t}</span></a>`).join('')}</nav></div></section>
 <section class="gaz"><div class="l duo"><img class="tel" src="../img/gaz.webp" loading="lazy" width="780" height="1500" alt="Fiche « Ça sent le gaz » : bouton d’appel et trois gestes"><div><h2>Un bouton pour appeler, trois gestes en attendant</h2><p>Pas de recherche dans un site, pas de numéro surtaxé trouvé au hasard. Chaque fiche donne la source du numéro et la date du dernier contrôle.</p><p>Une fois ouverte, l’appli s’affiche même sans internet.</p></div></div></section>
 <section class="vio"><div class="l duo"><div><h2>Discrète quand il le faut</h2><p>Violences, rejet, mal-être : ces fiches ne sont jamais comptées et ne portent jamais de publicité.</p><p>Sur les fiches de violences, « Quitter vite » remplace l’écran par une liste de courses.</p></div><img class="tel" src="../img/violences.webp" loading="lazy" width="780" height="1500" alt="Rubrique « Violences, mis à la porte » avec le bouton « Quitter vite »"></div></section>
-<section><div class="l faq"><h2>Questions fréquentes</h2>${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}<a class="bt grand" href="../">Ouvrir l’appli</a></div></section>
+<section><div class="l faq"><h2>Questions fréquentes</h2>${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}<a class="bt grand" href="../" target="_blank" rel="noopener">Ouvrir l’appli</a></div></section>
 </main>${pied('../')}
 ${compteur('../', 'page()')}
 ${PUB}
