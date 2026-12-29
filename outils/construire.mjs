@@ -99,6 +99,7 @@ legal('cgu', 'Conditions générales d’utilisation', `Conditions d’utilisati
 /* Présentation */
 const FAQ = [['C’est gratuit ?', 'Oui, sans compte et sans abonnement. Seuls certains numéros sont payants, comme l’opposition carte bancaire. Le prix est écrit sous le bouton.'],
 ['Est-ce que ça marche sans internet ?', 'Oui, après une première ouverture. Pour appeler, il faut quand même du réseau téléphonique.'],
+['Et si on ne sait pas bien lire ?', 'Touchez le haut-parleur : l’appli lit la page à voix haute et allume chaque case au moment où elle en parle. Il suffit de toucher la bonne. Chaque situation a aussi son dessin et sa couleur.'],
 ['D’où viennent les numéros ?', 'De sources publiques et des organismes eux-mêmes dans la plupart des cas. La source et la date de contrôle sont en bas de chaque fiche.'],
 ['Et si quelqu’un regarde mon téléphone ?', 'Sur les fiches de violences, « Quitter vite » affiche une liste de courses. Rien n’est compté sur ces fiches. L’appel, lui, reste dans le journal du téléphone : pensez à l’effacer.'],
 ['Comment l’avoir sur mon écran d’accueil ?', 'Sur iPhone, ouvrez l’appli dans Safari, touchez Partager puis « Sur l’écran d’accueil ». Sur Android, ouvrez le menu du navigateur puis « Ajouter à l’écran d’accueil ».']];

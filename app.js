@@ -11,7 +11,7 @@
   /* Pub : jamais sur une fiche délicate, et plus du tout pendant une visite où une fiche délicate a été ouverte */
   const sansPub = s => s.e === 'fiche' ? !!parId(s.id).sansPub : s.e === 'cat' && ['danger', 'violences', 'ecoute'].includes(s.k);
   const secret = s => s.e === 'fiche' ? !!parId(s.id).secret : s.e === 'cat' && ['violences', 'ecoute'].includes(s.k);
-  window.aePubCan = () => !cache && !delicat && !q && !sansPub(ecran);
+  window.aePubCan = () => !parle && !cache && !delicat && !q && !sansPub(ecran);
   const compte = (...k) => { if (window.CNT && !delicat) CNT.add(k); };
 
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ');
@@ -25,7 +25,30 @@
   }
   const rang = f => ligne(f, f.secret ? '#' : `#f${f.id}`, ` data-f="${f.id}"`);
   const selDep = vide => `<select id="dep" aria-label="Mon département"><option value="">${vide}</option>${QJA.deps.map(([n, l]) => `<option value="${n}"${n === dep ? ' selected' : ''}>${esc(l)} (${n})</option>`).join('')}</select>`;
-  const barre = (retour, fuir) => `<div class="barre"><button class="rond" data-retour aria-label="${retour}">${svg('arrow-left', 26)}</button>${fuir ? '<button class="fuir" data-fuir>Quitter vite</button>' : ''}</div>`;
+  const barre = (retour, fuir) => `<div class="barre"><button class="rond" data-retour aria-label="${retour}">${svg('arrow-left', 26)}</button>${voix ? haut : ''}${fuir ? '<button class="fuir" data-fuir>Quitter vite</button>' : ''}</div>`;
+
+  /* Lecture à voix haute, avec la voix du téléphone : chaque case s'allume pendant qu'elle est lue. S'arrête dès qu'on change d'écran */
+  const voix = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window, haut = `<button class="rond" data-lire aria-label="Écouter la page">${svg('speaker-high', 28)}</button>`;
+  let parle = null;
+  const oral = t => t.replace(/\u00a0/g, ' ').replace(/[«»]/g, '').replace(/LGBT\+/g, 'L G B T plus').replace(/24h\/24/g, '24 heures sur 24').replace(/€\/min/g, 'euros la minute').replace(/(\d)h(\d\d)/g, '$1 heures $2').replace(/(\d)h\b/g, '$1 heures').replace(/SMS/g, 'S M S')
+    .replace(/\b(\d\d)(\d\d)\b/g, '$1 $2').replace(/\d(?: ?\d)*(?: \d+){2,}/g, n => n.split(' ').join(', '));
+  function taire() { if (!parle) return; parle = null; speechSynthesis.cancel(); document.querySelectorAll('.lu').forEach(x => x.classList.remove('lu')); const b = document.querySelector('[data-lire]'); if (b) { b.innerHTML = svg('speaker-high', 28); b.setAttribute('aria-label', 'Écouter la page'); } }
+  function lireTout() {
+    if (parle) return taire();
+    const m = $('main'), tous = s => [...m.querySelectorAll(s)].filter(x => x.offsetParent), txt = x => x.innerText.replace(/\s*\n+\s*/g, '. ');
+    let l = ecran.e === 'home' ? (q ? [] : [...$('urg').querySelectorAll('a')].map(x => [x, x.getAttribute('aria-label')])).concat(tous('#cats a, #res .row, .vide').map(x => [x, txt(x)]))
+      : ecran.e === 'mine' ? tous('h1, .tuile label').map(x => [x, txt(x)])
+      : tous('h1, .aide, .row, .carte .who, .carte .call, .carte .second, .carte .meta, .carte .alt, .gestes li').map(x => [x, x.classList.contains('call') && /^(tel|sms):/.test(x.getAttribute('href') || '') ? x.getAttribute('aria-label') || txt(x) : txt(x)]);
+    if (!l.length) return;
+    const voixFr = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang)), v = voixFr.find(x => /FR/i.test(x.lang.slice(2)) && x.localService) || voixFr[0], moi = parle = {};
+    speechSynthesis.cancel();
+    moi.u = l.map(([x, t], i) => { const u = new SpeechSynthesisUtterance(oral(t)); u.lang = 'fr-FR'; u.rate = .92; if (v) u.voice = v;
+      u.onstart = () => { if (parle !== moi) return; document.querySelectorAll('.lu').forEach(y => y.classList.remove('lu')); x.classList.add('lu'); if (!x.closest('#urg')) x.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+      u.onerror = () => { if (parle === moi) taire(); }; if (i === l.length - 1) u.onend = () => { if (parle === moi) taire(); }; return u; });
+    const b = document.querySelector('[data-lire]'); b.innerHTML = svg('stop', 28); b.setAttribute('aria-label', 'Arrêter la lecture');
+    moi.u.forEach(u => speechSynthesis.speak(u));
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) taire(); }); addEventListener('pagehide', taire);
 
   function resultats() {
     const r = chercher(q);
@@ -34,13 +57,13 @@ if (!r) return '';
   }
   const VUES = {
     home: () => `<div class="col home"><div class="tete"><h1>Qui j’appelle&nbsp;?</h1>${selDep('Mon dépt')}</div>
-<label class="q">${svg('magnifying-glass', 28)}<span class="sr">Que se passe-t-il ?</span><input id="q" type="search" placeholder="Que se passe-t-il ?" autocomplete="off" enterkeyhint="search" value="${esc(q)}"></label>
+<div class="cherche"><label class="q">${svg('magnifying-glass', 28)}<span class="sr">Que se passe-t-il ?</span><input id="q" type="search" placeholder="Que se passe-t-il ?" autocomplete="off" enterkeyhint="search" value="${esc(q)}"></label>${voix ? haut : ''}</div>
 <nav class="cats" id="cats" aria-label="Situations"${chercher(q) ? ' hidden' : ''}>${[...QJA.cats].sort((a, b) => (b.k === 'violences') - (a.k === 'violences')).map(c => `<a href="#" data-c="${c.k}" class="${['violences', 'danger'].includes(c.k) ? 'large' : ''}" style="background:${c.c}">${svg(c.ic, 54)}<span>${c.t}</span></a>`).join('')}</nav>
 <div id="res" class="rows" aria-live="polite">${resultats()}</div>
 <p class="pied"><a href="presentation/">Présentation</a><a href="numero/">Tous les numéros</a><button data-partage>Partager l’appli</button><br><a href="mentions-legales/">Mentions légales</a><a href="confidentialite/">Confidentialité</a><a href="cgu/">CGU</a></p></div>`,
     cat: ({ k }) => { const c = cat(k), v = k === 'violences'; return `<div class="bande" style="background:${c.c}"><div class="col">${barre('Retour à l’accueil', v)}<div class="tete"><h1>${c.t}</h1>${svg(c.ic, 96)}</div>${v ? '<p class="aide">Quelqu’un arrive ? <b>« Quitter vite »</b> cache cette page derrière une fausse liste de courses. Pour revenir, touchez le titre <b>« Liste de courses »</b>.</p>' : ''}</div></div><div class="col liste"><div class="rows">${F.filter(f => f.c === k).map(rang).join('')}</div>${v ? '<p class="meta fin">Pensez aussi à effacer l’historique du navigateur.</p>' : ''}</div>`; },
     fiche: ({ id }) => { const f = parId(id); return `<div class="bande haut" style="background:${cat(f.c).c}"><div class="col">${barre('Retour', f.c === 'violences')}${hero(f)}</div></div>${corps(f, contact(f))}`; },
-    mine: () => `<div class="col mine"><h1>Mes numéros</h1><div class="tuiles">${QJA.mesNumeros.map(([l, i, c], n) => `<div class="tuile" style="background:${c}"><label>${svg(i, 64)}<span>${l}</span><input type="tel" id="n${n}" data-n="${esc(l)}" value="${esc(nums[l] || '')}" placeholder="Ajouter" autocomplete="off"></label><div data-b="${esc(l)}">${appelMien(l)}</div></div>`).join('')}</div><p class="meta fin">Ils restent sur ce téléphone. Personne d’autre ne les voit.</p></div>`
+    mine: () => `<div class="col mine"><div class="tete"><h1>Mes numéros</h1>${voix ? haut : ''}</div><div class="tuiles">${QJA.mesNumeros.map(([l, i, c], n) => `<div class="tuile" style="background:${c}"><label>${svg(i, 64)}<span>${l}</span><input type="tel" id="n${n}" data-n="${esc(l)}" value="${esc(nums[l] || '')}" placeholder="Ajouter" autocomplete="off"></label><div data-b="${esc(l)}">${appelMien(l)}</div></div>`).join('')}</div><p class="meta fin">Ils restent sur ce téléphone. Personne d’autre ne les voit.</p></div>`
   };
   const propre = v => String(v || '').replace(/[^\d+]/g, '');
   const appelMien = l => propre(nums[l]).length > 1 ? `<a class="call" href="tel:${propre(nums[l])}">${svg('phone', 24, '#FFC93C', '#fff')}Appeler</a>` : '';
@@ -60,6 +83,7 @@ if (!r) return '';
   }
 
   function dessiner(garder) {
+    taire();
     $('main').innerHTML = VUES[ecran.e](ecran);
     $('nav').querySelectorAll('a').forEach((a, i) => { (ecran.e === 'mine') === !!i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     document.body.classList.toggle('accueil', ecran.e === 'home');
@@ -87,6 +111,7 @@ if (!r) return '';
 
   document.addEventListener('click', e => {
     const t = e.target.closest('a,button'); if (!t) return; const d = t.dataset;
+    if ('lire' in d) return lireTout();
     if (d.f) { e.preventDefault(); aller({ e: 'fiche', id: +d.f }); }
     else if (d.c) { e.preventDefault(); aller({ e: 'cat', k: d.c }); }
     else if ('retour' in d) { const f = ecran.e === 'fiche' && parId(ecran.id); f && f.c === 'violences' ? aller({ e: 'cat', k: 'violences' }, true) : secret(ecran) ? aller({ e: 'home' }, true) : history.state?.n ? history.back() : aller({ e: 'home' }); }
@@ -100,7 +125,7 @@ if (!r) return '';
   });
   document.addEventListener('input', e => {
     const t = e.target;
-    if (t.id === 'q') { q = t.value; const r = chercher(q); $('cats').hidden = !!r; $('res').innerHTML = resultats(); }
+    if (t.id === 'q') { taire(); q = t.value; const r = chercher(q); $('cats').hidden = !!r; $('res').innerHTML = resultats(); }
     else if (t.dataset.n) { const l = t.dataset.n; if (t.value.trim()) nums[l] = t.value.trim(); else delete nums[l]; ecrire('qui-j-appelle-numeros', nums); document.querySelector(`[data-b="${l}"]`).innerHTML = appelMien(l); }
   });
   document.addEventListener('change', e => { if (e.target.id === 'dep') { dep = e.target.value; ecrire('qui-j-appelle-dep', dep); if (ecran.e === 'fiche') dessiner(true); } });
