@@ -1,6 +1,7 @@
 /* Dessin d'une fiche : utilisé par l'appli et par outils/construire.mjs pour les pages destinées à Google */
 globalThis.RENDU = (() => {
-  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  /* espace insécable devant ? ! : ; » pour qu'ils ne passent jamais seuls à la ligne */
+  const esc = s => String(s).replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const svg = (n, s, a = '#fff', b = '#14213D') => `<svg width="${s}" height="${s}" viewBox="0 0 256 256" aria-hidden="true"><path d="${IC[n].a}" fill="${a}"/><path d="${IC[n].b}" fill="${b}"/></svg>`;
   const compact = n => n.replace(/\s/g, '');
   const tel = n => `tel:${compact(n)}`, sms = n => `sms:${compact(n)}`;
