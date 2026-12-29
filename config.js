@@ -10,4 +10,4 @@ window.FIREBASE_CONFIG = {
   appId: "1:1072720960742:web:2b6db0fd6951b60d7eaf27"
 };
 // Les visites ne sont comptées que sur ces adresses
-window.SITE_HOTES = ['quijappelle.fr', 'www.quijappelle.fr'];
+window.SITE_HOTES = ['quijappelle.fr', 'www.quijappelle.fr', 'alexiakeb.github.io'];

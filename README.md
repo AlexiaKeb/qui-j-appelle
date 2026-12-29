@@ -10,7 +10,7 @@ Le bon numéro à appeler selon la situation, avec le prix, les horaires et les 
 ## Mise en ligne sur quijappelle.fr
 
 1. Acheter quijappelle.fr, déposé en tant que particulier (coordonnées masquées dans le registre).
-2. Rendre le dépôt public, puis Settings > Pages > branche `main`, dossier `/`, domaine `quijappelle.fr`.
+2. Dans `outils/construire.mjs`, changer `SITE` et `PROVISOIRE`, relancer le script, puis Settings > Pages > domaine `quijappelle.fr`. En attendant, le site est sur https://alexiakeb.github.io/quijappelle/.
 3. Zone DNS : quatre entrées A sur `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) et un CNAME `www` vers `alexiakeb.github.io.`. Retirer les autres entrées A et AAAA de `@`. Puis cocher « Enforce HTTPS ».
 4. Statistiques, projet Firebase « À qui le tour ? » : coller `outils/regles-firestore.txt` dans les règles Firestore, juste avant `match /homes/{h}`, et ajouter `quijappelle.fr` aux domaines autorisés (Authentication > Settings).
 5. Vérifier la fenêtre Agent Estimation, puis déclarer `sitemap.xml` dans la Search Console.

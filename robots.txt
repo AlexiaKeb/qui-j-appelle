@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quijappelle.fr/sitemap.xml
+Sitemap: https://alexiakeb.github.io/quijappelle/sitemap.xml

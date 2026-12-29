@@ -12,66 +12,66 @@
 
 ## Danger
 
-- [Quelqu’un fait un malaise ou est gravement blessé](https://quijappelle.fr/numero/malaise-blessure-grave/) : Samu, 15
-- [Il y a le feu ou un accident](https://quijappelle.fr/numero/feu-accident-pompiers/) : Pompiers, 18
-- [On m’agresse, ou on cambriole en ce moment](https://quijappelle.fr/numero/agression-cambriolage-en-cours/) : Police ou gendarmerie, 17
-- [Je ne peux pas parler ou entendre](https://quijappelle.fr/numero/urgence-par-sms-114/) : Urgence par SMS, tchat ou visio, 114
-- [Quelqu’un a avalé un produit dangereux](https://quijappelle.fr/numero/centre-antipoison/)
-- [Je suis en panne sur l’autoroute](https://quijappelle.fr/numero/panne-autoroute/) : Borne orange, appli SOS Autoroute, sinon, 112
-- [Un enfant a disparu](https://quijappelle.fr/numero/enfant-disparu-116-000/) : Enfants disparus, 116 000
-- [Quelqu’un est en difficulté en mer](https://quijappelle.fr/numero/secours-en-mer-196/) : Secours en mer, depuis la côte, 196
+- [Quelqu’un fait un malaise ou est gravement blessé](https://alexiakeb.github.io/quijappelle/numero/malaise-blessure-grave/) : Samu, 15
+- [Il y a le feu ou un accident](https://alexiakeb.github.io/quijappelle/numero/feu-accident-pompiers/) : Pompiers, 18
+- [On m’agresse, ou on cambriole en ce moment](https://alexiakeb.github.io/quijappelle/numero/agression-cambriolage-en-cours/) : Police ou gendarmerie, 17
+- [Je ne peux pas parler ou entendre](https://alexiakeb.github.io/quijappelle/numero/urgence-par-sms-114/) : Urgence par SMS, tchat ou visio, 114
+- [Quelqu’un a avalé un produit dangereux](https://alexiakeb.github.io/quijappelle/numero/centre-antipoison/)
+- [Je suis en panne sur l’autoroute](https://alexiakeb.github.io/quijappelle/numero/panne-autoroute/) : Borne orange, appli SOS Autoroute, sinon, 112
+- [Un enfant a disparu](https://alexiakeb.github.io/quijappelle/numero/enfant-disparu-116-000/) : Enfants disparus, 116 000
+- [Quelqu’un est en difficulté en mer](https://alexiakeb.github.io/quijappelle/numero/secours-en-mer-196/) : Secours en mer, depuis la côte, 196
 
 ## Violences, mis à la porte
 
-- [Mon conjoint ou ma conjointe me frappe ou me fait peur](https://quijappelle.fr/numero/violences-conjugales-3919/) : Violences Femmes Info, 3919
-- [Ma famille me met dehors parce que je suis LGBT+](https://quijappelle.fr/numero/jeune-lgbt-mis-a-la-porte/) : Le Refuge, pour les jeunes LGBT+, 09 39 03 63 03
-- [On m’insulte ou on m’agresse parce que je suis LGBT+](https://quijappelle.fr/numero/homophobie-transphobie/) : SOS homophobie, pour toutes les personnes LGBT+, 01 48 06 42 41
-- [J’ai subi un viol ou une agression sexuelle](https://quijappelle.fr/numero/viol-agression-sexuelle/) : Viols Femmes Informations, 0 800 05 95 95
-- [Je suis victime de racisme ou de discrimination](https://quijappelle.fr/numero/racisme-discrimination-3928/) : Défenseur des droits, 3928
+- [Mon conjoint ou ma conjointe me frappe ou me fait peur](https://alexiakeb.github.io/quijappelle/numero/violences-conjugales-3919/) : Violences Femmes Info, 3919
+- [Ma famille me met dehors parce que je suis LGBT+](https://alexiakeb.github.io/quijappelle/numero/jeune-lgbt-mis-a-la-porte/) : Le Refuge, pour les jeunes LGBT+, 09 39 03 63 03
+- [On m’insulte ou on m’agresse parce que je suis LGBT+](https://alexiakeb.github.io/quijappelle/numero/homophobie-transphobie/) : SOS homophobie, pour toutes les personnes LGBT+, 01 48 06 42 41
+- [J’ai subi un viol ou une agression sexuelle](https://alexiakeb.github.io/quijappelle/numero/viol-agression-sexuelle/) : Viols Femmes Informations, 0 800 05 95 95
+- [Je suis victime de racisme ou de discrimination](https://alexiakeb.github.io/quijappelle/numero/racisme-discrimination-3928/) : Défenseur des droits, 3928
 
 ## Besoin de parler
 
-- [J’ai des idées suicidaires, ou un proche en a](https://quijappelle.fr/numero/idees-suicidaires-3114/) : Prévention du suicide, 3114
-- [Un enfant est en danger](https://quijappelle.fr/numero/enfant-en-danger-119/) : Enfance en danger, 119
-- [Mon enfant est harcelé, à l’école ou en ligne](https://quijappelle.fr/numero/harcelement-3018/) : Harcèlement et cyberharcèlement, 3018
-- [Une personne âgée ou handicapée est maltraitée](https://quijappelle.fr/numero/maltraitance-personne-agee-3133/) : Maltraitance des adultes, 3133
-- [Quelqu’un dort dehors et a besoin d’aide](https://quijappelle.fr/numero/personne-sans-abri-115/) : Samu social, 115
-- [L’alcool ou la drogue, pour moi ou un proche](https://quijappelle.fr/numero/alcool-drogue/) : Drogues Info Service, 0 800 23 13 13
-- [J’ai entre 12 et 25 ans et j’ai besoin de parler](https://quijappelle.fr/numero/fil-sante-jeunes/) : Fil Santé Jeunes, 0 800 235 236
+- [J’ai des idées suicidaires, ou un proche en a](https://alexiakeb.github.io/quijappelle/numero/idees-suicidaires-3114/) : Prévention du suicide, 3114
+- [Un enfant est en danger](https://alexiakeb.github.io/quijappelle/numero/enfant-en-danger-119/) : Enfance en danger, 119
+- [Mon enfant est harcelé, à l’école ou en ligne](https://alexiakeb.github.io/quijappelle/numero/harcelement-3018/) : Harcèlement et cyberharcèlement, 3018
+- [Une personne âgée ou handicapée est maltraitée](https://alexiakeb.github.io/quijappelle/numero/maltraitance-personne-agee-3133/) : Maltraitance des adultes, 3133
+- [Quelqu’un dort dehors et a besoin d’aide](https://alexiakeb.github.io/quijappelle/numero/personne-sans-abri-115/) : Samu social, 115
+- [L’alcool ou la drogue, pour moi ou un proche](https://alexiakeb.github.io/quijappelle/numero/alcool-drogue/) : Drogues Info Service, 0 800 23 13 13
+- [J’ai entre 12 et 25 ans et j’ai besoin de parler](https://alexiakeb.github.io/quijappelle/numero/fil-sante-jeunes/) : Fil Santé Jeunes, 0 800 235 236
 
 ## Santé
 
-- [Il me faut un médecin le soir ou le week-end](https://quijappelle.fr/numero/medecin-de-garde/) : Médecin de garde, 15
-- [Je cherche une pharmacie de garde](https://quijappelle.fr/numero/pharmacie-de-garde/) : Site gratuit, mieux que l’appel, 3237.fr
-- [J’ai très mal aux dents un dimanche ou un jour férié](https://quijappelle.fr/numero/dentiste-de-garde/) : Le Samu oriente vers le dentiste de garde, 15
-- [Rapport à risque ou grossesse non prévue](https://quijappelle.fr/numero/contraception-ivg/) : Sexualités, contraception, IVG (Planning familial), 0 800 08 11 11
+- [Il me faut un médecin le soir ou le week-end](https://alexiakeb.github.io/quijappelle/numero/medecin-de-garde/) : Médecin de garde, 15
+- [Je cherche une pharmacie de garde](https://alexiakeb.github.io/quijappelle/numero/pharmacie-de-garde/) : Site gratuit, mieux que l’appel, 3237.fr
+- [J’ai très mal aux dents un dimanche ou un jour férié](https://alexiakeb.github.io/quijappelle/numero/dentiste-de-garde/) : Le Samu oriente vers le dentiste de garde, 15
+- [Rapport à risque ou grossesse non prévue](https://alexiakeb.github.io/quijappelle/numero/contraception-ivg/) : Sexualités, contraception, IVG (Planning familial), 0 800 08 11 11
 
 ## Maison
 
-- [Ça sent le gaz](https://quijappelle.fr/numero/odeur-de-gaz/) : Urgence Sécurité Gaz (GRDF), 0 800 47 33 33
-- [Je n’ai plus de courant](https://quijappelle.fr/numero/panne-de-courant-enedis/)
-- [J’ai une fuite d’eau](https://quijappelle.fr/numero/fuite-d-eau/)
-- [Je ne peux plus payer mon loyer](https://quijappelle.fr/numero/loyer-impaye/) : SOS Loyers impayés, 0 805 16 00 75
+- [Ça sent le gaz](https://alexiakeb.github.io/quijappelle/numero/odeur-de-gaz/) : Urgence Sécurité Gaz (GRDF), 0 800 47 33 33
+- [Je n’ai plus de courant](https://alexiakeb.github.io/quijappelle/numero/panne-de-courant-enedis/)
+- [J’ai une fuite d’eau](https://alexiakeb.github.io/quijappelle/numero/fuite-d-eau/)
+- [Je ne peux plus payer mon loyer](https://alexiakeb.github.io/quijappelle/numero/loyer-impaye/) : SOS Loyers impayés, 0 805 16 00 75
 
 ## Argent, arnaques
 
-- [Ma carte bancaire est perdue ou volée](https://quijappelle.fr/numero/carte-bancaire-perdue-volee/) : Opposition, toutes banques, 0 892 705 705
-- [J’ai reçu un SMS bizarre](https://quijappelle.fr/numero/sms-frauduleux-33700/) : Signaler un SMS frauduleux, 33700
-- [Je me suis fait arnaquer](https://quijappelle.fr/numero/arnaque-info-escroqueries/) : Info Escroqueries, 0 805 805 817
-- [On a piraté mon compte ou mon ordinateur](https://quijappelle.fr/numero/compte-pirate-17cyber/) : Aide en ligne, police et gendarmerie, 17cyber.gouv.fr
-- [Un commerçant refuse de régler un problème](https://quijappelle.fr/numero/litige-commercant/) : RéponseConso, 0 809 540 550
+- [Ma carte bancaire est perdue ou volée](https://alexiakeb.github.io/quijappelle/numero/carte-bancaire-perdue-volee/) : Opposition, toutes banques, 0 892 705 705
+- [J’ai reçu un SMS bizarre](https://alexiakeb.github.io/quijappelle/numero/sms-frauduleux-33700/) : Signaler un SMS frauduleux, 33700
+- [Je me suis fait arnaquer](https://alexiakeb.github.io/quijappelle/numero/arnaque-info-escroqueries/) : Info Escroqueries, 0 805 805 817
+- [On a piraté mon compte ou mon ordinateur](https://alexiakeb.github.io/quijappelle/numero/compte-pirate-17cyber/) : Aide en ligne, police et gendarmerie, 17cyber.gouv.fr
+- [Un commerçant refuse de régler un problème](https://alexiakeb.github.io/quijappelle/numero/litige-commercant/) : RéponseConso, 0 809 540 550
 
 ## Perdu, volé
 
-- [Mon téléphone est perdu ou volé](https://quijappelle.fr/numero/telephone-perdu-vole/) : Votre opérateur, Orange 3900, SFR 1023, Bouygues 1064, Free 3244
-- [J’ai perdu mes papiers](https://quijappelle.fr/numero/papiers-perdus-34-00/) : France Titres, 34 00
-- [J’ai été cambriolé ou agressé, que faire après ?](https://quijappelle.fr/numero/aide-aux-victimes-116-006/) : Aide aux victimes, 116 006
+- [Mon téléphone est perdu ou volé](https://alexiakeb.github.io/quijappelle/numero/telephone-perdu-vole/) : Votre opérateur, Orange 3900, SFR 1023, Bouygues 1064, Free 3244
+- [J’ai perdu mes papiers](https://alexiakeb.github.io/quijappelle/numero/papiers-perdus-34-00/) : France Titres, 34 00
+- [J’ai été cambriolé ou agressé, que faire après ?](https://alexiakeb.github.io/quijappelle/numero/aide-aux-victimes-116-006/) : Aide aux victimes, 116 006
 
 ## Animaux
 
-- [Mon chien ou mon chat a avalé un toxique](https://quijappelle.fr/numero/antipoison-chien-chat/) : Antipoison vétérinaire de Lyon, 04 78 87 10 40
-- [J’ai perdu mon chien ou mon chat](https://quijappelle.fr/numero/chien-chat-perdu-i-cad/) : I-CAD, 09 77 40 30 77
-- [Un animal est maltraité ou abandonné](https://quijappelle.fr/numero/maltraitance-animale-3677/) : SOS Maltraitance animale, 3677
-- [J’ai trouvé un oiseau ou un animal sauvage blessé](https://quijappelle.fr/numero/animal-sauvage-blesse/) : Le centre de soins le plus proche, Voir la carte
+- [Mon chien ou mon chat a avalé un toxique](https://alexiakeb.github.io/quijappelle/numero/antipoison-chien-chat/) : Antipoison vétérinaire de Lyon, 04 78 87 10 40
+- [J’ai perdu mon chien ou mon chat](https://alexiakeb.github.io/quijappelle/numero/chien-chat-perdu-i-cad/) : I-CAD, 09 77 40 30 77
+- [Un animal est maltraité ou abandonné](https://alexiakeb.github.io/quijappelle/numero/maltraitance-animale-3677/) : SOS Maltraitance animale, 3677
+- [J’ai trouvé un oiseau ou un animal sauvage blessé](https://alexiakeb.github.io/quijappelle/numero/animal-sauvage-blesse/) : Le centre de soins le plus proche, Voir la carte
 
 Contact : contact@chacunsapart-app.fr
