@@ -75,3 +75,4 @@ body.app{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 @media(max-width:374px){.urg b{font-size:21px}.call{font-size:24px}.home .tete h1{font-size:25px}.home select{max-width:118px}}
 @media(max-height:560px){#urg{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.aide{font-size:15px;font-weight:600;line-height:1.4}
