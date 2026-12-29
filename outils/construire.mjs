@@ -67,7 +67,7 @@ ${f.sansPub ? '' : PUB}
 </body></html>
 `);
 }
-const nav = p => `<header><nav class="nav"><a class="marque" href="${p}presentation/"><img src="${p}logo.svg" alt="" width="42" height="42">${NOM}</a><a class="bt" href="${p}" target="_blank" rel="noopener">Ouvrir l’appli</a></nav></header>`;
+const nav = p => `<header><nav class="nav"><a class="marque" href="${p}presentation/"><img src="${p}logo.svg?v=${V}" alt="" width="42" height="42">${NOM}</a><a class="bt" href="${p}" target="_blank" rel="noopener">Ouvrir l’appli</a></nav></header>`;
 ecrit('numero/index.html', tete({ t: 'Numéros d’urgence et numéros utiles en France : la liste', d: `Les numéros d’urgence et ${QJA.fiches.length} situations du quotidien, avec le prix de l’appel et les horaires : 15, 17, 18, 112, 114, 3919, 3114, gaz, carte volée, arnaque…`, u: 'numero/', p: '../' }) + `<body class="toutes">
 <aside id="urg" aria-label="Numéros d’urgence">${urgences()}</aside>
 <main class="col home"><h1 style="font-size:31px;line-height:1.05">Tous les numéros</h1>
