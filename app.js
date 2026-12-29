@@ -11,13 +11,13 @@
   /* Pub : jamais sur une fiche délicate, et plus du tout pendant une visite où une fiche délicate a été ouverte */
   const sansPub = s => s.e === 'fiche' ? !!parId(s.id).sansPub : s.e === 'cat' && ['danger', 'violences', 'ecoute'].includes(s.k);
   const secret = s => s.e === 'fiche' ? !!parId(s.id).secret : s.e === 'cat' && ['violences', 'ecoute'].includes(s.k);
-  window.aePubCan = () => !parle && !cache && !delicat && !q && !sansPub(ecran);
+  window.aePubCan = () => !parle && !micro && !cache && !delicat && !q && !sansPub(ecran);
   const compte = (...k) => { if (window.CNT && !delicat) CNT.add(k); };
 
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ');
-  const VIDES = new Set('je me on de du la le les un une ma mon mes suis ai est dans par fait faire se chez moi voler a et j l d qui que en au aux ne pas plus il elle y sens sent'.split(' '));
+  const VIDES = new Set('je me on de du la le les un une ma mon mes suis ai est dans par fait faire se chez moi voler a et j l d qui que en au aux ne pas plus il elle y sens sent aidez vite svp stp bonjour allo comment quoi faut numero appeler appelle veux voudrais tres ca cette ce vient fais quelqu quelque fils fille mere pere frere soeur femme'.split(' '));
   const INDEX = F.map(f => [f, norm([f.t, f.who, f.num, f.num.replace(/\s/g, ''), f.mots || '', f.seo].join(' ')).replace(/[^a-z0-9]+/g, ' ')]);
-  const sing = w => w.length > 3 ? w.replace(/[sx]$/, '') : w;
+  const sing = w => w.length > 4 ? w.replace(/[sx]$/, '') : w;
   function chercher(t) {
     const mots = norm(t).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !VIDES.has(w)); if (!mots.length) return null;
     const note = INDEX.map(([f, h]) => [f, mots.filter(w => ` ${h} `.includes(w.length < 4 ? ` ${w} ` : ` ${sing(w)}`)).length]).filter(x => x[1]);
@@ -58,7 +58,7 @@ if (!r) return '';
   }
   const VUES = {
     home: () => `<div class="col home"><div class="titre"><h1>Qui j’appelle&nbsp;?</h1>${voix ? haut : ''}</div>
-<div class="cherche"><label class="q">${svg('magnifying-glass', 28)}<span class="sr">Que se passe-t-il ?</span><input id="q" type="search" placeholder="Que se passe-t-il ?" autocomplete="off" enterkeyhint="search" value="${esc(q)}"></label></div>
+<div class="cherche"><label class="q">${svg('magnifying-glass', 28)}<span class="sr">Que se passe-t-il ?</span><input id="q" type="search" placeholder="Que se passe-t-il ?" autocomplete="off" enterkeyhint="search" value="${esc(q)}"></label><button class="micro" data-micro aria-label="Parler au lieu d’écrire">${svg('microphone', 28, '#FFC93C', '#fff')}</button></div><p class="vide aidemicro" id="aidemicro" role="status" hidden></p>
 <nav class="cats" id="cats" aria-label="Situations"${chercher(q) ? ' hidden' : ''}>${[...QJA.cats].sort((a, b) => (b.k === 'violences') - (a.k === 'violences')).map(c => `<a href="#" data-c="${c.k}" class="${['violences', 'danger'].includes(c.k) ? 'large' : ''}" style="background:${c.c}">${svg(c.ic, 54)}<span>${c.t}</span></a>`).join('')}</nav>
 <div id="res" class="rows" aria-live="polite">${resultats()}</div>
 <p class="pied"><a href="presentation/">Présentation</a><a href="numero/">Tous les numéros</a><button data-partage>Partager l’appli</button><br><a href="mentions-legales/">Mentions légales</a><a href="confidentialite/">Confidentialité</a><a href="cgu/">CGU</a></p></div>`,
@@ -93,13 +93,14 @@ if (!r) return '';
   /* Les écrans délicats ne laissent aucune trace dans l'adresse ni dans l'historique : « retour » ramène à l'accueil */
   const adresse = s => s.e === 'fiche' && !secret(s) ? `#f${s.id}` : s.e === 'mine' ? '#mes-numeros' : location.pathname + location.search.replace(/[?&]s=\w+/, '');
   function aller(s, remplacer) {
+    finMicro();
     const avant = ecran; if (s.e !== 'home') q = '';
     ecran = s; if (secret(s)) delicat = true;
     const place = remplacer || secret(avant), n = (history.state?.n || 0) + (place ? 0 : 1);
     history[place ? 'replaceState' : 'pushState']({ ...(secret(s) ? { e: 'home' } : s), n }, '', adresse(s));
     dessiner(); if (s.e === 'fiche' && !secret(s)) compte(`f_${s.id}`);
   }
-  function fuir() { cache = true; q = ''; ecran = { e: 'home' }; history.replaceState({ e: 'home' }, '', location.pathname); dessiner(); $('courses').hidden = false; document.title = 'Liste de courses'; }
+  function fuir() { finMicro(); cache = true; q = ''; ecran = { e: 'home' }; history.replaceState({ e: 'home' }, '', location.pathname); dessiner(); $('courses').hidden = false; document.title = 'Liste de courses'; }
   const depuisAdresse = () => { const h = location.hash.slice(1), f = /^f(\d+)$/.exec(h); return f && parId(f[1]) ? { e: 'fiche', id: +f[1] } : h === 'mes-numeros' ? { e: 'mine' } : { e: 'home' }; };
 
   /* Le faux écran : une vraie petite liste de courses. Toucher le titre ramène à l'appli */
@@ -110,9 +111,33 @@ if (!r) return '';
   $('clist').addEventListener('change', e => { const c = courses[e.target.dataset.coche]; if (c) { c.ok = e.target.checked; ecrire('courses', courses); } });
   listeCourses();
 
+  /* Micro : le téléphone écrit ce qu'on dit dans la recherche. S'il refuse (appli installée sur iPhone, autorisation…), on guide vers le micro du clavier */
+  const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let micro = null, microNon = !Reco;
+  function etatMicro(oui) { const b = document.querySelector('[data-micro]'), z = $('q'); if (!b || !z) return; b.classList.toggle('actif', oui); b.innerHTML = oui ? svg('stop', 28, '#fff', '#fff') : svg('microphone', 28, '#FFC93C', '#fff'); b.setAttribute('aria-label', oui ? 'Arrêter le micro' : 'Parler au lieu d’écrire'); z.placeholder = oui ? 'Parlez, j’écoute…' : 'Que se passe-t-il ?'; }
+  function finMicro() { if (!micro) return; const m = micro; micro = null; clearTimeout(m.garde); try { m.r.abort(); } catch (e) {} etatMicro(false); }
+  function ditMicro(t) { const a = $('aidemicro'); if (a) { a.textContent = t; a.hidden = !t; } }
+  function guideClavier() { ditMicro('Le micro ne marche pas ici. Touchez la barre de recherche, puis le petit micro de votre clavier.'); $('q')?.focus(); }
+  function parler() {
+    if (micro) return finMicro();
+    taire(); ditMicro(''); if (microNon) return guideClavier();
+    const r = new Reco(), m = micro = { r, garde: 0 }; let entendu = false;
+    r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 1;
+    const refus = () => { if (micro !== m) return; microNon = true; finMicro(); guideClavier(); };
+    r.onaudiostart = () => clearTimeout(m.garde);
+    r.onresult = e => { if (micro !== m || !$('q')) return; clearTimeout(m.garde); entendu = true; $('q').value = [...e.results].map(x => x[0].transcript).join(' ').trim(); $('q').dispatchEvent(new Event('input', { bubbles: true })); };
+    r.onerror = e => { if (micro !== m) return; if (e.error === 'no-speech') { finMicro(); ditMicro('Je n’ai rien entendu. Touchez le micro et réessayez.'); } else if (e.error !== 'aborted') refus(); };
+    r.onend = () => { if (micro !== m) return; finMicro(); if (!entendu) ditMicro('Je n’ai rien entendu. Touchez le micro et réessayez.'); };
+    $('q').value = ''; $('q').dispatchEvent(new Event('input', { bubbles: true })); etatMicro(true);
+    m.garde = setTimeout(refus, 15000);
+    try { r.start(); } catch (e) { refus(); }
+  }
+  addEventListener('pagehide', finMicro); document.addEventListener('visibilitychange', () => document.hidden && finMicro());
+
   document.addEventListener('click', e => {
     const t = e.target.closest('a,button'); if (!t) return; const d = t.dataset;
-    if ('lire' in d) return lireTout();
+    if ('micro' in d) return parler();
+    if ('lire' in d) { finMicro(); return lireTout(); }
     if (d.f) { e.preventDefault(); aller({ e: 'fiche', id: +d.f }); }
     else if (d.c) { e.preventDefault(); aller({ e: 'cat', k: d.c }); }
     else if ('retour' in d) { const f = ecran.e === 'fiche' && parId(ecran.id); f && f.c === 'violences' ? aller({ e: 'cat', k: 'violences' }, true) : secret(ecran) ? aller({ e: 'home' }, true) : history.state?.n ? history.back() : aller({ e: 'home' }); }
@@ -126,12 +151,12 @@ if (!r) return '';
   });
   document.addEventListener('input', e => {
     const t = e.target;
-    if (t.id === 'q') { taire(); q = t.value; const r = chercher(q); $('cats').hidden = !!r; $('res').innerHTML = resultats(); }
+    if (t.id === 'q') { taire(); if (e.isTrusted) { finMicro(); ditMicro(''); } q = t.value; const r = chercher(q); $('cats').hidden = !!r; $('res').innerHTML = resultats(); }
     else if (t.dataset.n) { const l = t.dataset.n; if (t.value.trim()) nums[l] = t.value.trim(); else delete nums[l]; ecrire('qui-j-appelle-numeros', nums); document.querySelector(`[data-b="${l}"]`).innerHTML = appelMien(l); }
   });
   document.addEventListener('change', e => { if (e.target.id === 'dep') { dep = e.target.value; ecrire('qui-j-appelle-dep', dep); if (ecran.e === 'fiche') dessiner(true); } });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'q') e.target.blur(); });
-  addEventListener('popstate', e => { if (cache) return; const s = e.state || depuisAdresse(); ecran = !VUES[s.e] || secret(s) ? { e: 'home' } : s; q = ''; dessiner(); });
+  addEventListener('popstate', e => { if (cache) return; finMicro(); const s = e.state || depuisAdresse(); ecran = !VUES[s.e] || secret(s) ? { e: 'home' } : s; q = ''; dessiner(); });
 
   $('urg').innerHTML = urgences();
   $('nav').innerHTML = `<div><a href="#">${svg('house-line', 30)}Accueil</a><a href="#mes-numeros">${svg('phone', 30)}Mes numéros</a></div>`;
