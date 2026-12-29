@@ -38,7 +38,7 @@ if (!r) return '';
 <nav class="cats" id="cats" aria-label="Situations"${chercher(q) ? ' hidden' : ''}>${[...QJA.cats].sort((a, b) => (b.k === 'violences') - (a.k === 'violences')).map(c => `<a href="#" data-c="${c.k}" class="${['violences', 'danger'].includes(c.k) ? 'large' : ''}" style="background:${c.c}">${svg(c.ic, 54)}<span>${c.t}</span></a>`).join('')}</nav>
 <div id="res" class="rows" aria-live="polite">${resultats()}</div>
 <p class="pied"><a href="presentation/">Présentation</a><a href="numero/">Tous les numéros</a><button data-partage>Partager l’appli</button><br><a href="mentions-legales/">Mentions légales</a><a href="confidentialite/">Confidentialité</a><a href="cgu/">CGU</a></p></div>`,
-    cat: ({ k }) => { const c = cat(k), v = k === 'violences'; return `<div class="bande" style="background:${c.c}"><div class="col">${barre('Retour à l’accueil', v)}<div class="tete"><h1>${c.t}</h1>${svg(c.ic, 96)}</div>${v ? '<p class="aide">Quelqu’un arrive ? « Quitter vite » cache cette page derrière une fausse liste de courses. Pour revenir, touchez « Modifier la liste ».</p>' : ''}</div></div><div class="col liste"><div class="rows">${F.filter(f => f.c === k).map(rang).join('')}</div>${v ? '<p class="meta fin">Pensez aussi à effacer l’historique du navigateur.</p>' : ''}</div>`; },
+    cat: ({ k }) => { const c = cat(k), v = k === 'violences'; return `<div class="bande" style="background:${c.c}"><div class="col">${barre('Retour à l’accueil', v)}<div class="tete"><h1>${c.t}</h1>${svg(c.ic, 96)}</div>${v ? '<p class="aide">Quelqu’un arrive ? « Quitter vite » cache cette page derrière une fausse liste de courses. Pour revenir, touchez le titre « Liste de courses ».</p>' : ''}</div></div><div class="col liste"><div class="rows">${F.filter(f => f.c === k).map(rang).join('')}</div>${v ? '<p class="meta fin">Pensez aussi à effacer l’historique du navigateur.</p>' : ''}</div>`; },
     fiche: ({ id }) => { const f = parId(id); return `<div class="bande haut" style="background:${cat(f.c).c}"><div class="col">${barre('Retour', f.c === 'violences')}${hero(f)}</div></div>${corps(f, contact(f))}`; },
     mine: () => `<div class="col mine"><h1>Mes numéros</h1><div class="tuiles">${QJA.mesNumeros.map(([l, i, c], n) => `<div class="tuile" style="background:${c}"><label>${svg(i, 64)}<span>${l}</span><input type="tel" id="n${n}" data-n="${esc(l)}" value="${esc(nums[l] || '')}" placeholder="Ajouter" autocomplete="off"></label><div data-b="${esc(l)}">${appelMien(l)}</div></div>`).join('')}</div><p class="meta fin">Ils restent sur ce téléphone. Personne d’autre ne les voit.</p></div>`
   };
@@ -77,6 +77,14 @@ if (!r) return '';
   function fuir() { cache = true; q = ''; ecran = { e: 'home' }; history.replaceState({ e: 'home' }, '', location.pathname); dessiner(); $('courses').hidden = false; document.title = 'Liste de courses'; }
   const depuisAdresse = () => { const h = location.hash.slice(1), f = /^f(\d+)$/.exec(h); return f && parId(f[1]) ? { e: 'fiche', id: +f[1] } : h === 'mes-numeros' ? { e: 'mine' } : { e: 'home' }; };
 
+  /* Le faux écran : une vraie petite liste de courses. Toucher le titre ramène à l'appli */
+  let courses = lire('courses', null); if (!Array.isArray(courses)) courses = ['Pain', 'Lait', 'Pâtes', 'Tomates', 'Lessive'].map(t => ({ t }));
+  const listeCourses = () => { $('clist').innerHTML = courses.map((c, i) => `<li><label><input type="checkbox" data-coche="${i}"${c.ok ? ' checked' : ''}><span>${esc(c.t)}</span></label><button data-oter="${i}" aria-label="Supprimer ${esc(c.t)}">×</button></li>`).join(''); };
+  const garderCourses = () => { ecrire('courses', courses); listeCourses(); };
+  $('cform').addEventListener('submit', e => { e.preventDefault(); const t = $('cnew').value.trim(); if (t) { courses.push({ t }); $('cnew').value = ''; garderCourses(); } });
+  $('clist').addEventListener('change', e => { const c = courses[e.target.dataset.coche]; if (c) { c.ok = e.target.checked; ecrire('courses', courses); } });
+  listeCourses();
+
   document.addEventListener('click', e => {
     const t = e.target.closest('a,button'); if (!t) return; const d = t.dataset;
     if (d.f) { e.preventDefault(); aller({ e: 'fiche', id: +d.f }); }
@@ -84,6 +92,7 @@ if (!r) return '';
     else if ('retour' in d) { const f = ecran.e === 'fiche' && parId(ecran.id); f && f.c === 'violences' ? aller({ e: 'cat', k: 'violences' }, true) : secret(ecran) ? aller({ e: 'home' }, true) : history.state?.n ? history.back() : aller({ e: 'home' }); }
     else if ('fuir' in d) fuir();
     else if (d.rouvrir !== undefined) { cache = false; $('courses').hidden = true; document.title = TITRE; dessiner(); }
+    else if (d.oter) { courses.splice(+d.oter, 1); garderCourses(); }
     else if ('partage' in d) { const x = { title: 'Qui j’appelle ?', text: 'Le bon numéro et les premiers gestes, sans chercher.', url: location.origin + location.pathname }; navigator.share ? navigator.share(x).catch(() => {}) : navigator.clipboard?.writeText(x.url).then(() => { t.textContent = 'Lien copié'; }).catch(() => {}); }
     else if (t.getAttribute('href') === '#mes-numeros') { e.preventDefault(); aller({ e: 'mine' }); }
     else if (t.getAttribute('href') === '#') { e.preventDefault(); aller({ e: 'home' }); }
