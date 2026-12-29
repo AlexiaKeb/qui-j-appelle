@@ -42,6 +42,7 @@ if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) ad
 ${extra}</head>
 `;
 const pied = p => `<footer class="pied"><a href="${p}presentation/">Présentation</a><a href="${p}numero/">Tous les numéros</a><a href="${LIENMAIL}">Signaler une erreur</a><br><a href="${p}mentions-legales/">Mentions légales</a><a href="${p}confidentialite/">Confidentialité</a><a href="${p}cgu/">CGU</a></footer>`;
+const barreBas = p => `<nav id="nav" class="bas" aria-label="Retour à l’appli"><div><a href="${p}">${svg('house-line', 30)}Accueil</a><a href="${p}#mes-numeros">${svg('phone', 30)}Mes numéros</a></div></nav>`;
 const compteur = (p, k) => `<script src="${p}config.js?v=${V}"></script><script src="${p}compte.js?v=${V}"></script><script>CNT.${k}</script>`;
 const maj = `<p class="meta">Numéros contrôlés le ${date(QJA.verifie)}.</p>`;
 
@@ -65,7 +66,7 @@ for (const f of QJA.fiches) {
 ${corps(f, contact)}
 ${deps}<section class="suite"><a class="bt grand" href="${P2}"${v ? '' : ' target="_blank" rel="noopener"'}>Ouvrir l’appli, gratuite</a><h2>${c.t}</h2><div class="rows">${memes.map(x => ligne(x, `../${x.slug}/`)).join('')}</div></section>
 </main>
-${pied(P2)}
+${pied(P2)}${barreBas(P2)}
 ${f.secret ? '' : compteur(P2, 'lu()')}
 ${f.sansPub ? '' : PUB}
 </body></html>
@@ -77,12 +78,12 @@ ecrit('numero/index.html', tete({ t: 'Numéros d’urgence et numéros utiles en
 <main class="col home"><h1 style="font-size:31px;line-height:1.05">Tous les numéros</h1>
 ${QJA.cats.map(c => `<h2 id="${c.k}">${c.t}</h2><div class="rows">${QJA.fiches.filter(f => f.c === c.k).map(f => ligne(f, `${f.slug}/`)).join('')}</div>`).join('\n')}
 <p class="meta">${date(QJA.verifie)} : dernier contrôle des numéros.</p></main>
-${pied('../')}
+${pied('../')}${barreBas('../')}
 </body></html>
 `);
 
 /* Pages légales */
-const legal = (u, t, d, h) => ecrit(`${u}/index.html`, tete({ t: `${t} – ${NOM}`, d, u: `${u}/`, p: '../' }) + `<body class="page">${nav('../')}<main class="texte"><h1>${t}</h1><p class="meta">Dernière mise à jour : décembre 2026</p>${h}</main>${pied('../')}</body></html>\n`);
+const legal = (u, t, d, h) => ecrit(`${u}/index.html`, tete({ t: `${t} – ${NOM}`, d, u: `${u}/`, p: '../' }) + `<body class="page">${nav('../')}<main class="texte"><h1>${t}</h1><p class="meta">Dernière mise à jour : décembre 2026</p>${h}</main>${pied('../')}${barreBas('../')}</body></html>\n`);
 const contactL = `<a href="${LIENMAIL}">${MAIL}</a>`;
 legal('mentions-legales', 'Mentions légales', `Mentions légales de l’application ${NOM} : éditrice, hébergement et contact.`, `<h2>1. Éditeur de l’application</h2><p>L’application ${NOM} est éditée à titre non professionnel et gratuit par un particulier.</p><p>Conformément à l’article 6, III, 2° de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique (LCEN), l’éditrice a choisi de ne pas rendre son identité publique ; ses coordonnées complètes ont été communiquées à l’hébergeur.</p><p>Contact : ${contactL}</p>
 <h2>2. Hébergement</h2><p><b>GitHub, Inc.</b> (GitHub Pages)<br>88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis.</p><p>Les totaux anonymes de fréquentation sont conservés par <b>Google Ireland Limited</b> (Firebase, serveurs en Europe)<br>Gordon House, Barrow Street, Dublin 4, Irlande.</p>
