@@ -7,11 +7,13 @@ Le bon numéro à appeler selon la situation, avec le prix, les horaires et les 
 - `admin/` : statistiques. Les fiches « Violences » et « Besoin de parler » ne sont jamais comptées.
 - La fenêtre Agent Estimation tient sur une ligne, entre `<!--PUB-->` et `<!--/PUB-->`. `sansPub` dans `donnees.js` l'interdit sur une fiche.
 
-## Mise en ligne
+## Mise en ligne sur quijappelle.fr
 
-1. Rendre le dépôt public, puis Settings > Pages > branche `main`, dossier `/`.
-2. Statistiques : coller le contenu de `outils/regles-firestore.txt` dans les règles Firestore du projet « À qui le tour ? », juste avant `match /homes/{h}`.
-3. Déclarer `sitemap.xml` dans la Search Console.
+1. Acheter quijappelle.fr, déposé en tant que particulier (coordonnées masquées dans le registre).
+2. Rendre le dépôt public, puis Settings > Pages > branche `main`, dossier `/`, domaine `quijappelle.fr`.
+3. Zone DNS : quatre entrées A sur `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) et un CNAME `www` vers `alexiakeb.github.io.`. Retirer les autres entrées A et AAAA de `@`. Puis cocher « Enforce HTTPS ».
+4. Statistiques, projet Firebase « À qui le tour ? » : coller `outils/regles-firestore.txt` dans les règles Firestore, juste avant `match /homes/{h}`, et ajouter `quijappelle.fr` aux domaines autorisés (Authentication > Settings).
+5. Vérifier la fenêtre Agent Estimation, puis déclarer `sitemap.xml` dans la Search Console.
 
 ## Tous les six mois
 

@@ -6,7 +6,7 @@ const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), rq =
 const ecrit = (f, t) => { fs.mkdirSync(path.dirname(path.join(R, f)), { recursive: true }); fs.writeFileSync(path.join(R, f), t); };
 for (const f of ['icones.js', 'donnees.js', 'rendu.js']) rq(path.join(R, f));
 const { esc, svg, tel, enedis, date, cat, urgences, ligne, hero, corps } = RENDU;
-const SITE = 'https://alexiakeb.github.io/qui-j-appelle/', NOM = 'Qui j’appelle ?', MAIL = 'contact@chacunsapart-app.fr', LIENMAIL = `mailto:${MAIL}?subject=${encodeURIComponent('QUI J’APPELLE - Message')}`;
+const SITE = 'https://quijappelle.fr/', NOM = 'Qui j’appelle ?', MAIL = 'contact@chacunsapart-app.fr', LIENMAIL = `mailto:${MAIL}?subject=${encodeURIComponent('QUI J’APPELLE - Message')}`;
 const V = createHash('sha1').update(['style.css', 'icones.js', 'donnees.js', 'rendu.js', 'config.js', 'compte.js', 'app.js', 'index.html', 'sw.js'].map(f => lit(f).replace(/\?v=[a-z0-9]+|qja-[a-z0-9]+/g, '')).join('')).digest('hex').slice(0, 10);
 ecrit('index.html', lit('index.html').replace(/\?v=[a-z0-9]+/g, `?v=${V}`)); ecrit('sw.js', lit('sw.js').replace(/qja-[a-z0-9]+(?=')/, `qja-${V}`));
 
