@@ -43,6 +43,8 @@
 
 - [Il me faut un médecin le soir ou le week-end](https://quijappelle.fr/numero/medecin-de-garde/) : Médecin de garde, 15
 - [Je cherche une pharmacie de garde](https://quijappelle.fr/numero/pharmacie-de-garde/) : Site gratuit, mieux que l’appel, 3237.fr
+- [J’ai très mal aux dents un dimanche ou un jour férié](https://quijappelle.fr/numero/dentiste-de-garde/) : Le Samu oriente vers le dentiste de garde, 15
+- [Rapport à risque ou grossesse non prévue](https://quijappelle.fr/numero/contraception-ivg/) : Sexualités, contraception, IVG (Planning familial), 0 800 08 11 11
 
 ## Maison
 
@@ -69,5 +71,7 @@
 
 - [Mon chien ou mon chat a avalé un toxique](https://quijappelle.fr/numero/antipoison-chien-chat/) : Antipoison vétérinaire de Lyon, 04 78 87 10 40
 - [J’ai perdu mon chien ou mon chat](https://quijappelle.fr/numero/chien-chat-perdu-i-cad/) : I-CAD, 09 77 40 30 77
+- [Un animal est maltraité ou abandonné](https://quijappelle.fr/numero/maltraitance-animale-3677/) : SOS Maltraitance animale, 3677
+- [J’ai trouvé un oiseau ou un animal sauvage blessé](https://quijappelle.fr/numero/animal-sauvage-blesse/) : Le centre de soins le plus proche, Voir la carte
 
 Contact : contact@chacunsapart-app.fr
