@@ -56,7 +56,7 @@ if (!r) return '';
     return `<h2>Résultats</h2><div class="rows">${r.map(rang).join('')}</div>${r.length ? '' : '<p class="vide">Rien trouvé. Essayez un mot plus simple. En cas de danger, appelez le <a href="tel:112">112</a>.</p>'}`;
   }
   const VUES = {
-    home: () => `<div class="col home"><div class="tete"><h1>Qui j’appelle&nbsp;?</h1>${selDep('Mon dépt')}</div>
+    home: () => `<div class="col home"><h1>Qui j’appelle&nbsp;?</h1>
 <div class="cherche"><label class="q">${svg('magnifying-glass', 28)}<span class="sr">Que se passe-t-il ?</span><input id="q" type="search" placeholder="Que se passe-t-il ?" autocomplete="off" enterkeyhint="search" value="${esc(q)}"></label>${voix ? haut : ''}</div>
 <nav class="cats" id="cats" aria-label="Situations"${chercher(q) ? ' hidden' : ''}>${[...QJA.cats].sort((a, b) => (b.k === 'violences') - (a.k === 'violences')).map(c => `<a href="#" data-c="${c.k}" class="${['violences', 'danger'].includes(c.k) ? 'large' : ''}" style="background:${c.c}">${svg(c.ic, 54)}<span>${c.t}</span></a>`).join('')}</nav>
 <div id="res" class="rows" aria-live="polite">${resultats()}</div>
