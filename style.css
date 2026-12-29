@@ -77,3 +77,4 @@ body.app{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .aide{font-size:15px;font-weight:600;line-height:1.4}
 #res:empty{display:none}
+.liste .fin{margin-top:12px}

@@ -19,7 +19,7 @@
   const INDEX = F.map(f => [f, norm([f.t, f.who, f.num, f.num.replace(/\s/g, ''), f.mots || '', f.seo].join(' '))]);
   function chercher(t) {
     const mots = norm(t).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !VIDES.has(w)); if (!mots.length) return null;
-    const note = INDEX.map(([f, h]) => [f, mots.filter(w => h.includes(w)).length]).filter(x => x[1]);
+    const note = INDEX.map(([f, h]) => [f, mots.filter(w => w.length < 3 ? ` ${h.replace(/[^a-z0-9]+/g, ' ')} `.includes(` ${w} `) : h.includes(w)).length]).filter(x => x[1]);
     const tout = note.filter(x => x[1] === mots.length);
     return (tout.length ? tout : note.sort((a, b) => b[1] - a[1])).map(x => x[0]).slice(0, 8);
   }
