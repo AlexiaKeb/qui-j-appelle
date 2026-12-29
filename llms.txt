@@ -73,5 +73,7 @@
 - [J’ai perdu mon chien ou mon chat](https://alexiakeb.github.io/quijappelle/numero/chien-chat-perdu-i-cad/) : I-CAD, 09 77 40 30 77
 - [Un animal est maltraité ou abandonné](https://alexiakeb.github.io/quijappelle/numero/maltraitance-animale-3677/) : SOS Maltraitance animale, 3677
 - [J’ai trouvé un oiseau ou un animal sauvage blessé](https://alexiakeb.github.io/quijappelle/numero/animal-sauvage-blesse/) : Le centre de soins le plus proche, Voir la carte
+- [J’ai un nid ou un essaim d’abeilles](https://alexiakeb.github.io/quijappelle/numero/nid-abeilles-essaim/) : Un apiculteur près de chez vous, Voir la liste
+- [J’ai un nid de guêpes ou de frelons](https://alexiakeb.github.io/quijappelle/numero/nid-guepes-frelons/) : Votre mairie, pour savoir qui intervient, Ma mairie
 
 Contact : contact@chacunsapart-app.fr

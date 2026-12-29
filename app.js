@@ -15,11 +15,12 @@
   const compte = (...k) => { if (window.CNT && !delicat) CNT.add(k); };
 
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ');
-  const VIDES = new Set('je me on de du la le les un une ma mon mes suis ai est dans par fait faire se chez moi voler a et j l d qui que en au aux ne pas plus il elle y'.split(' '));
-  const INDEX = F.map(f => [f, norm([f.t, f.who, f.num, f.num.replace(/\s/g, ''), f.mots || '', f.seo].join(' '))]);
+  const VIDES = new Set('je me on de du la le les un une ma mon mes suis ai est dans par fait faire se chez moi voler a et j l d qui que en au aux ne pas plus il elle y sens sent'.split(' '));
+  const INDEX = F.map(f => [f, norm([f.t, f.who, f.num, f.num.replace(/\s/g, ''), f.mots || '', f.seo].join(' ')).replace(/[^a-z0-9]+/g, ' ')]);
+  const sing = w => w.length > 3 ? w.replace(/[sx]$/, '') : w;
   function chercher(t) {
     const mots = norm(t).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !VIDES.has(w)); if (!mots.length) return null;
-    const note = INDEX.map(([f, h]) => [f, mots.filter(w => w.length < 3 ? ` ${h.replace(/[^a-z0-9]+/g, ' ')} `.includes(` ${w} `) : h.includes(w)).length]).filter(x => x[1]);
+    const note = INDEX.map(([f, h]) => [f, mots.filter(w => ` ${h} `.includes(w.length < 4 ? ` ${w} ` : ` ${sing(w)}`)).length]).filter(x => x[1]);
     const tout = note.filter(x => x[1] === mots.length);
     return (tout.length ? tout : note.sort((a, b) => b[1] - a[1])).map(x => x[0]).slice(0, 8);
   }
@@ -28,11 +29,11 @@
   const barre = (retour, fuir) => `<div class="barre"><button class="rond" data-retour aria-label="${retour}">${svg('arrow-left', 26)}</button>${voix ? haut : ''}${fuir ? '<button class="fuir" data-fuir>Quitter vite</button>' : ''}</div>`;
 
   /* Lecture à voix haute, avec la voix du téléphone : chaque case s'allume pendant qu'elle est lue. S'arrête dès qu'on change d'écran */
-  const voix = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window, haut = `<button class="rond" data-lire aria-label="Écouter la page">${svg('speaker-high', 28)}</button>`;
+  const voix = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window, mot = (i, t) => `${svg(i, 26)}<span>${t}</span>`, haut = `<button class="ecouter" data-lire aria-label="Écouter la page">${mot('speaker-high', 'Écouter')}</button>`;
   let parle = null;
   const oral = t => t.replace(/\u00a0/g, ' ').replace(/[«»]/g, '').replace(/LGBT\+/g, 'L G B T plus').replace(/24h\/24/g, '24 heures sur 24').replace(/€\/min/g, 'euros la minute').replace(/(\d)h(\d\d)/g, '$1 heures $2').replace(/(\d)h\b/g, '$1 heures').replace(/SMS/g, 'S M S')
     .replace(/\b(\d\d)(\d\d)\b/g, '$1 $2').replace(/\d(?: ?\d)*(?: \d+){2,}/g, n => n.split(' ').join(', '));
-  function taire() { if (!parle) return; parle = null; speechSynthesis.cancel(); document.querySelectorAll('.lu').forEach(x => x.classList.remove('lu')); const b = document.querySelector('[data-lire]'); if (b) { b.innerHTML = svg('speaker-high', 28); b.setAttribute('aria-label', 'Écouter la page'); } }
+  function taire() { if (!parle) return; parle = null; speechSynthesis.cancel(); document.querySelectorAll('.lu').forEach(x => x.classList.remove('lu')); const b = document.querySelector('[data-lire]'); if (b) { b.innerHTML = mot('speaker-high', 'Écouter'); b.setAttribute('aria-label', 'Écouter la page'); } }
   function lireTout() {
     if (parle) return taire();
     const m = $('main'), tous = s => [...m.querySelectorAll(s)].filter(x => x.offsetParent), txt = x => x.innerText.replace(/\s*\n+\s*/g, '. ');
@@ -45,7 +46,7 @@
     moi.u = l.map(([x, t], i) => { const u = new SpeechSynthesisUtterance(oral(t)); u.lang = 'fr-FR'; u.rate = .92; if (v) u.voice = v;
       u.onstart = () => { if (parle !== moi) return; document.querySelectorAll('.lu').forEach(y => y.classList.remove('lu')); x.classList.add('lu'); if (!x.closest('#urg')) x.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
       u.onerror = () => { if (parle === moi) taire(); }; if (i === l.length - 1) u.onend = () => { if (parle === moi) taire(); }; return u; });
-    const b = document.querySelector('[data-lire]'); b.innerHTML = svg('stop', 28); b.setAttribute('aria-label', 'Arrêter la lecture');
+    const b = document.querySelector('[data-lire]'); b.innerHTML = mot('stop', 'Arrêter'); b.setAttribute('aria-label', 'Arrêter la lecture');
     moi.u.forEach(u => speechSynthesis.speak(u));
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) taire(); }); addEventListener('pagehide', taire);
@@ -56,8 +57,8 @@ if (!r) return '';
     return `<h2>Résultats</h2><div class="rows">${r.map(rang).join('')}</div>${r.length ? '' : '<p class="vide">Rien trouvé. Essayez un mot plus simple. En cas de danger, appelez le <a href="tel:112">112</a>.</p>'}`;
   }
   const VUES = {
-    home: () => `<div class="col home"><h1>Qui j’appelle&nbsp;?</h1>
-<div class="cherche"><label class="q">${svg('magnifying-glass', 28)}<span class="sr">Que se passe-t-il ?</span><input id="q" type="search" placeholder="Que se passe-t-il ?" autocomplete="off" enterkeyhint="search" value="${esc(q)}"></label>${voix ? haut : ''}</div>
+    home: () => `<div class="col home"><div class="titre"><h1>Qui j’appelle&nbsp;?</h1>${voix ? haut : ''}</div>
+<div class="cherche"><label class="q">${svg('magnifying-glass', 28)}<span class="sr">Que se passe-t-il ?</span><input id="q" type="search" placeholder="Que se passe-t-il ?" autocomplete="off" enterkeyhint="search" value="${esc(q)}"></label></div>
 <nav class="cats" id="cats" aria-label="Situations"${chercher(q) ? ' hidden' : ''}>${[...QJA.cats].sort((a, b) => (b.k === 'violences') - (a.k === 'violences')).map(c => `<a href="#" data-c="${c.k}" class="${['violences', 'danger'].includes(c.k) ? 'large' : ''}" style="background:${c.c}">${svg(c.ic, 54)}<span>${c.t}</span></a>`).join('')}</nav>
 <div id="res" class="rows" aria-live="polite">${resultats()}</div>
 <p class="pied"><a href="presentation/">Présentation</a><a href="numero/">Tous les numéros</a><button data-partage>Partager l’appli</button><br><a href="mentions-legales/">Mentions légales</a><a href="confidentialite/">Confidentialité</a><a href="cgu/">CGU</a></p></div>`,
