@@ -17,6 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#B9141B">
 <meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Qui j’appelle ?">
+<link rel="manifest" href="https://alexiakeb.github.io/quijappelle/manifest.webmanifest">
+<script>/* Appli déjà installée : on reste dans la même fenêtre */
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) addEventListener('click', e => { const a = e.target.closest('a.bt[target]'); if (a) a.removeAttribute('target'); }, true);</script>
 <link rel="icon" href="https://alexiakeb.github.io/quijappelle/favicon.ico?v=fa7e2973d1" sizes="any">
 <link rel="icon" href="https://alexiakeb.github.io/quijappelle/logo.svg?v=fa7e2973d1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="https://alexiakeb.github.io/quijappelle/apple-touch-icon.png?v=fa7e2973d1">

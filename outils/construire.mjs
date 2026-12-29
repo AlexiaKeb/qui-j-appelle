@@ -31,6 +31,10 @@ const tete = ({ t, d, u, p, extra = '', ref = '' }) => `<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#B9141B">
 <meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="${NOM}">
+<link rel="manifest" href="${p}manifest.webmanifest">
+<script>/* Appli déjà installée : on reste dans la même fenêtre */
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) addEventListener('click', e => { const a = e.target.closest('a.bt[target]'); if (a) a.removeAttribute('target'); }, true);</script>
 <link rel="icon" href="${p}favicon.ico?v=${V}" sizes="any">
 <link rel="icon" href="${p}logo.svg?v=${V}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${p}apple-touch-icon.png?v=${V}">
