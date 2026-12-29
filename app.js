@@ -58,7 +58,7 @@ if (!r) return '';
   }
   const VUES = {
     home: () => `<div class="col home"><div class="titre"><h1>Qui j’appelle&nbsp;?</h1>${voix ? haut : ''}</div>
-<div class="cherche"><label class="q">${svg('magnifying-glass', 28)}<span class="sr">Que se passe-t-il ?</span><input id="q" type="search" placeholder="Que se passe-t-il ?" autocomplete="off" enterkeyhint="search" value="${esc(q)}"></label><button class="micro" data-micro aria-label="Parler au lieu d’écrire">${svg('microphone', 28, '#FFC93C', '#fff')}</button></div><p class="vide aidemicro" id="aidemicro" role="status" hidden></p>
+<div class="cherche"><label class="q">${svg('magnifying-glass', 28)}<span class="sr">Que se passe-t-il ?</span><input id="q" type="search" placeholder="Que se passe-t-il ?" autocomplete="off" enterkeyhint="search" value="${esc(q)}"></label>${microNon ? '' : `<button class="micro" data-micro aria-label="Parler au lieu d’écrire">${svg('microphone', 28, '#FFC93C', '#fff')}</button>`}</div><p class="vide aidemicro" id="aidemicro" role="status" hidden></p>
 <nav class="cats" id="cats" aria-label="Situations"${chercher(q) ? ' hidden' : ''}>${[...QJA.cats].sort((a, b) => (b.k === 'violences') - (a.k === 'violences')).map(c => `<a href="#" data-c="${c.k}" class="${['violences', 'danger'].includes(c.k) ? 'large' : ''}" style="background:${c.c}">${svg(c.ic, 54)}<span>${c.t}</span></a>`).join('')}</nav>
 <div id="res" class="rows" aria-live="polite">${resultats()}</div>
 <p class="pied"><a href="presentation/">Présentation</a><a href="numero/">Tous les numéros</a><button data-partage>Partager l’appli</button><br><a href="mentions-legales/">Mentions légales</a><a href="confidentialite/">Confidentialité</a><a href="cgu/">CGU</a></p></div>`,
@@ -111,22 +111,22 @@ if (!r) return '';
   $('clist').addEventListener('change', e => { const c = courses[e.target.dataset.coche]; if (c) { c.ok = e.target.checked; ecrire('courses', courses); } });
   listeCourses();
 
-  /* Micro : le téléphone écrit ce qu'on dit dans la recherche. S'il refuse (appli installée sur iPhone, autorisation…), on guide vers le micro du clavier */
+  /* Micro : le téléphone écrit ce qu'on dit dans la recherche. Le bouton n'apparaît que là où il marche d'un seul geste ; s'il échoue, il disparaît et le clavier prend le relais */
   const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
   const UA = navigator.userAgent, iOS = /iPhone|iPad|iPod/.test(UA) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
   /* iPhone : Apple ne laisse le micro qu'à Safari, ni aux autres navigateurs ni à l'appli posée sur l'écran d'accueil */
   const safari = /Version\/[\d.]+.*Safari/.test(UA) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA|DuckDuckGo|FBAN|FBAV|Instagram/.test(UA) && !navigator.standalone;
-  let micro = null, microNon = !Reco || iOS && !safari;
+  let micro = null, microNon = !Reco || iOS && !safari || !!lire('qui-j-appelle-sans-micro', 0);
   function etatMicro(oui) { const b = document.querySelector('[data-micro]'), z = $('q'); if (!b || !z) return; b.classList.toggle('actif', oui); b.innerHTML = oui ? svg('stop', 28, '#fff', '#fff') : svg('microphone', 28, '#FFC93C', '#fff'); b.setAttribute('aria-label', oui ? 'Arrêter le micro' : 'Parler au lieu d’écrire'); z.placeholder = oui ? 'Parlez, j’écoute…' : 'Que se passe-t-il ?'; }
   function finMicro() { if (!micro) return; const m = micro; micro = null; clearTimeout(m.garde); try { m.r.abort(); } catch (e) {} etatMicro(false); }
   function ditMicro(t) { const a = $('aidemicro'); if (a) { a.innerHTML = t; a.hidden = !t; } }
-  function guideClavier() { $('q')?.focus(); ditMicro(`<span class="touche">${svg('microphone', 26)}</span><span>Touchez ce micro ${iOS ? 'en bas à droite de' : 'sur'} votre clavier, puis parlez.</span>`); }
+  function sansMicro() { microNon = true; ecrire('qui-j-appelle-sans-micro', 1); document.querySelector('[data-micro]')?.remove(); $('q')?.focus(); }
   function parler() {
     if (micro) return finMicro();
-    taire(); ditMicro(''); if (microNon) return guideClavier();
+    taire(); ditMicro('');
     const r = new Reco(), m = micro = { r, garde: 0 }; let entendu = false;
     r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 1;
-    const refus = () => { if (micro !== m) return; microNon = true; finMicro(); guideClavier(); };
+    const refus = () => { if (micro !== m) return; finMicro(); sansMicro(); };
     r.onaudiostart = () => clearTimeout(m.garde);
     r.onresult = e => { if (micro !== m || !$('q')) return; clearTimeout(m.garde); entendu = true; $('q').value = [...e.results].map(x => x[0].transcript).join(' ').trim(); $('q').dispatchEvent(new Event('input', { bubbles: true })); };
     r.onerror = e => { if (micro !== m) return; if (e.error === 'no-speech') { finMicro(); ditMicro('Je n’ai rien entendu. Touchez le micro et réessayez.'); } else if (e.error !== 'aborted') refus(); };
