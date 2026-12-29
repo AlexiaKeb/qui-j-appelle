@@ -169,5 +169,19 @@ if (!r) return '';
     const s = depuisAdresse(); if (secret(s)) { delicat = true; ecran = s; history.replaceState({ e: 'home' }, '', location.pathname); } else { ecran = s; history.replaceState(s, '', adresse(s)); }
     dessiner(); if (window.CNT && !delicat) CNT.visit(); if (s.e === 'fiche') compte(`f_${s.id}`);
   }
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  /* Mise à jour toute seule : à l'ouverture et à chaque retour sur l'appli, on compare avec la version du site. On ne recharge que sur l'accueil,
+     si la personne n'a rien commencé ; sinon au moment où elle quitte l'appli. Une seule tentative par version, pour ne jamais tourner en boucle */
+  const MOI = (/[?&]v=([a-z0-9]+)/.exec(document.querySelector('script[src*="app.js"]')?.src) || [])[1];
+  if (MOI && /^https?:$/.test(location.protocol)) {
+    let neuve = '', touche = false, vu = 0;
+    const libre = () => ecran.e === 'home' && !q && !cache && !parle && !micro;
+    const changer = () => { if (!neuve || !libre()) return; try { if (sessionStorage.getItem('qja-maj') === neuve) return; sessionStorage.setItem('qja-maj', neuve); } catch (e) { return; } location.reload(); };
+    const verifier = () => { if (document.hidden || Date.now() - vu < 20000) return; vu = Date.now(); fetch(`version.txt?t=${vu}`, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { t = t.trim(); if (!/^[a-z0-9]{6,20}$/.test(t) || t === MOI) return; neuve = t; if (!touche) changer(); }).catch(() => {}); };
+    addEventListener('pointerdown', () => { touche = true; }, true);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { changer(); touche = false; } else verifier(); });
+    addEventListener('pageshow', e => { if (e.persisted) { touche = false; verifier(); } });
+    verifier();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  }
 })();

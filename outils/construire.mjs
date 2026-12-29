@@ -10,6 +10,7 @@ const { esc, svg, tel, enedis, date, cat, urgences, ligne, hero, corps } = RENDU
 const SITE = 'https://alexiakeb.github.io/quijappelle/', PROVISOIRE = true; // PROVISOIRE : Google n'affiche pas le site
 const NOM = 'Qui j’appelle ?', MAIL = 'contact@chacunsapart-app.fr', LIENMAIL = `mailto:${MAIL}?subject=${encodeURIComponent('QUI J’APPELLE - Message')}`;
 const V = createHash('sha1').update(['style.css', 'icones.js', 'donnees.js', 'rendu.js', 'config.js', 'compte.js', 'app.js', 'index.html', 'sw.js', 'logo.svg'].map(f => lit(f).replace(/\?v=[a-z0-9]+|qja-[a-z0-9]+/g, '')).join('')).digest('hex').slice(0, 10);
+ecrit('version.txt', V); // lu par l'appli installée pour savoir s'il y a du nouveau
 ecrit('index.html', lit('index.html').replace(/\?v=[a-z0-9]+/g, `?v=${V}`).replace(/https:\/\/(quijappelle\.fr|alexiakeb\.github\.io\/[a-z-]+)\//g, SITE).replace(/<meta name="robots"[^>]*>\n/, '').replace('<link rel="canonical"', (PROVISOIRE ? '<meta name="robots" content="noindex">\n' : '') + '<link rel="canonical"')); ecrit('sw.js', lit('sw.js').replace(/qja-[a-z0-9]+(?=')/, `qja-${V}`));
 
 const PUB = '<!--PUB-->\n<script src="https://chacunsapart-app.fr/ae/pub.js" data-source="qui-j-appelle" defer></script>\n<!--/PUB-->';
