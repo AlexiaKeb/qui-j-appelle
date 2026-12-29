@@ -11,7 +11,7 @@ globalThis.RENDU = (() => {
   const enedis = d => /^(2A|2B|97.)$/.test(d) ? '' : `09 72 67 50 ${d}`;
   const date = iso => new Date(iso + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   const cat = k => QJA.cats.find(c => c.k === k);
-  const urgences = () => `<div class="urg"><p><span>Urgence vitale ou danger</span><span>Gratuit</span></p><div>${QJA.urgences.map(([n, l]) => `<a href="${n === '114' ? sms(n) : tel(n)}" aria-label="${n === '114' ? 'Écrire au' : 'Appeler le'} ${n}, ${l}"><b>${n}</b><span>${l}</span></a>`).join('')}</div></div>`;
+  const urgences = () => `<div class="urg"><p><span>Urgence ou danger : touchez pour appeler</span><span>Gratuit</span></p><div>${QJA.urgences.map(([n, l, r]) => `<a href="${n === '114' ? sms(n) : tel(n)}" aria-label="${n === '114' ? 'Écrire au' : 'Appeler le'} ${n}, ${l} : ${r}"><b>${n}</b><span>${l}</span><small>${r}</small></a>`).join('')}</div></div>`;
   const ligne = (f, href, attr = '') => `<a class="row" href="${href}"${attr}><i style="background:${cat(f.c).c}">${svg(f.ic, 42)}</i><span>${esc(f.t)}</span></a>`;
   const hero = f => `<div class="pic">${svg(f.ic, 108)}</div><h1>${esc(f.t)}</h1>`;
   /* contact = le haut de la carte (qui, bouton) quand il dépend du département ou des numéros enregistrés */

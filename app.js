@@ -62,6 +62,7 @@ if (!r) return '';
   function dessiner(garder) {
     $('main').innerHTML = VUES[ecran.e](ecran);
     $('nav').querySelectorAll('a').forEach((a, i) => { (ecran.e === 'mine') === !!i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    document.body.classList.toggle('accueil', ecran.e === 'home');
     if (!garder) scrollTo(0, 0);
   }
   /* Les écrans délicats ne laissent aucune trace dans l'adresse ni dans l'historique : « retour » ramène à l'accueil */

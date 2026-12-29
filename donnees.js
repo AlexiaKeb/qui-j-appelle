@@ -4,7 +4,8 @@
    verifie = date du dernier contrôle des numéros, à changer après chaque relecture complète */
 globalThis.QJA = {
 verifie: '2026-12-29',
-urgences: [['15','Samu'],['17','Police'],['18','Pompiers'],['112','Europe'],['114','Par SMS']],
+/* numéro, qui répond, pourquoi l'appeler */
+urgences: [['15','Samu','Malaise, blessure'],['17','Police','Danger, agression'],['18','Pompiers','Feu, accident'],['112','Europe','Si vous hésitez'],['114','Par SMS','Si on ne peut pas parler']],
 cats: [
  {"k":"danger","t":"Danger","c":"#FF9B85","ic":"siren"},
  {"k":"violences","t":"Violences, mis à la porte","c":"#C3A6FF","ic":"hand-heart"},
