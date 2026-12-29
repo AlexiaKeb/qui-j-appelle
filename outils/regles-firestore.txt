@@ -1,0 +1,10 @@
+    // Compteurs anonymes de « Qui j'appelle ? », lisibles par l'administratrice seulement
+    match /stats_quijappelle/{day} {
+      function n() { return request.resource.data; }
+      function old() { return resource == null ? {} : resource.data; }
+      function plus(k) { return n().get(k, 0) - old().get(k, 0) in [0, 1]; }
+      allow read: if request.auth != null && request.auth.token.email == 'ce.levrat@gmail.com' && request.auth.token.email_verified == true;
+      allow create, update: if day.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+        && n().size() <= 170 && n().diff(old()).affectedKeys().size() <= 10
+        && plus('v') && plus('n') && plus('r') && plus('p') && plus('sp') && plus('ad_v') && plus('ad_c') && plus('ad_t');
+    }

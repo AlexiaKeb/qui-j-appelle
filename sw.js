@@ -1,0 +1,12 @@
+/* Hors connexion : l'appli reste utilisable. En ligne, on prend toujours la version du site ; la copie ne sert qu'en secours. */
+const V = 'qja-b2b5ddfc0c', FICHIERS = ['./', 'style.css', 'icones.js', 'donnees.js', 'rendu.js', 'config.js', 'compte.js', 'app.js', 'fonts/archivo.woff2', 'logo.svg', 'manifest.webmanifest'];
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(FICHIERS.map(f => new Request(f, { cache: 'reload' }))))); });
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('qja-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url), base = new URL('./', self.location).href;
+  if (e.request.method !== 'GET' || !u.href.startsWith(base) || !FICHIERS.includes(u.href.split(/[?#]/)[0].slice(base.length) || './')) return;
+  const copie = () => caches.open(V).then(c => c.match(e.request, { ignoreSearch: true }));
+  const reseau = fetch(e.request).then(r => { if (!r.ok) throw r; return r; });
+  const attente = new Promise(ok => setTimeout(() => copie().then(c => c && ok(c)), 2500));
+  e.respondWith(Promise.race([reseau, attente]).catch(() => copie().then(c => c || Response.error())));
+});

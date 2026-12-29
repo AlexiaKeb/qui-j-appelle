@@ -1,0 +1,15 @@
+{
+ "name": "Qui j’appelle ?",
+ "short_name": "Qui j’appelle ?",
+ "description": "Le bon numéro et les premiers gestes, sans chercher.",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#EDF1F8",
+ "theme_color": "#B9141B",
+ "lang": "fr",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+  {"src": "logo.svg", "sizes": "any", "type": "image/svg+xml"}
+ ]
+}

@@ -1,0 +1,108 @@
+(() => {
+  const { esc, svg, tel, gros, enedis, cat, urgences, ligne, hero, corps } = RENDU;
+  const $ = id => document.getElementById(id), F = QJA.fiches, parId = id => F.find(f => f.id === +id);
+  const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let dep = lire('qui-j-appelle-dep', ''), nums = lire('qui-j-appelle-numeros', {}), q = '';
+  if (!QJA.deps.some(d => d[0] === dep)) dep = '';
+  let ecran = { e: 'home' }, cache = false, delicat = false;
+  const TITRE = document.title;
+
+  /* Pub : jamais sur une fiche délicate, et plus du tout pendant une visite où une fiche délicate a été ouverte */
+  const sansPub = s => s.e === 'fiche' ? !!parId(s.id).sansPub : s.e === 'cat' && ['danger', 'violences', 'ecoute'].includes(s.k);
+  const secret = s => s.e === 'fiche' ? !!parId(s.id).secret : s.e === 'cat' && ['violences', 'ecoute'].includes(s.k);
+  window.aePubCan = () => !cache && !delicat && !q && !sansPub(ecran);
+  const compte = (...k) => { if (window.CNT && !delicat) CNT.add(k); };
+
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ');
+  const VIDES = new Set('je me on de du la le les un une ma mon mes suis ai est dans par fait faire se chez moi voler a et j l d qui que en au aux ne pas plus il elle y'.split(' '));
+  const INDEX = F.map(f => [f, norm([f.t, f.who, f.num, f.num.replace(/\s/g, ''), f.mots || '', f.seo].join(' '))]);
+  function chercher(t) {
+    const mots = norm(t).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !VIDES.has(w)); if (!mots.length) return null;
+    const note = INDEX.map(([f, h]) => [f, mots.filter(w => h.includes(w)).length]).filter(x => x[1]);
+    const tout = note.filter(x => x[1] === mots.length);
+    return (tout.length ? tout : note.sort((a, b) => b[1] - a[1])).map(x => x[0]).slice(0, 8);
+  }
+  const rang = f => ligne(f, f.secret ? '#' : `#f${f.id}`, ` data-f="${f.id}"`);
+  const selDep = vide => `<select id="dep" aria-label="Mon département"><option value="">${vide}</option>${QJA.deps.map(([n, l]) => `<option value="${n}"${n === dep ? ' selected' : ''}>${esc(l)} (${n})</option>`).join('')}</select>`;
+  const barre = (retour, fuir) => `<div class="barre"><button class="rond" data-retour aria-label="${retour}">${svg('arrow-left', 26)}</button>${fuir ? '<button class="fuir" data-fuir>Quitter vite</button>' : ''}</div>`;
+
+  function resultats() {
+    const r = chercher(q);
+    return `<h2>${r ? 'Résultats' : 'Les plus courants'}</h2><div class="rows">${(r || [17, 18, 14, 15].map(parId)).map(rang).join('')}</div>${r && !r.length ? '<p class="vide">Rien trouvé. Essayez un mot plus simple. En cas de danger, appelez le <a href="tel:112">112</a>.</p>' : ''}`;
+  }
+  const VUES = {
+    home: () => `<div class="col home"><div class="tete"><h1>Qui j’appelle&nbsp;?</h1>${selDep('Mon dépt')}</div>
+<label class="q">${svg('magnifying-glass', 28)}<span class="sr">Que se passe-t-il ?</span><input id="q" type="search" placeholder="Que se passe-t-il ?" autocomplete="off" enterkeyhint="search" value="${esc(q)}"></label>
+<nav class="cats" id="cats" aria-label="Situations"${chercher(q) ? ' hidden' : ''}>${[...QJA.cats].sort((a, b) => (b.k === 'violences') - (a.k === 'violences')).map(c => `<a href="#" data-c="${c.k}" class="${c.k === 'violences' ? 'large' : ''}" style="background:${c.c}">${svg(c.ic, 54)}<span>${c.t}</span></a>`).join('')}</nav>
+<div id="res" class="rows" aria-live="polite">${resultats()}</div>
+<p class="pied"><a href="presentation/">Présentation</a><a href="numero/">Tous les numéros</a><button data-partage>Partager l’appli</button><br><a href="mentions-legales/">Mentions légales</a><a href="confidentialite/">Confidentialité</a><a href="cgu/">CGU</a></p></div>`,
+    cat: ({ k }) => { const c = cat(k), v = k === 'violences'; return `<div class="bande" style="background:${c.c}"><div class="col">${barre('Retour à l’accueil', v)}<div class="tete"><h1>${c.t}</h1>${svg(c.ic, 96)}</div></div></div><div class="col liste"><div class="rows">${F.filter(f => f.c === k).map(rang).join('')}</div>${v ? '<p class="meta fin">« Quitter vite » affiche une liste de courses. Pensez aussi à effacer l’historique du navigateur.</p>' : ''}</div>`; },
+    fiche: ({ id }) => { const f = parId(id); return `<div class="bande haut" style="background:${cat(f.c).c}"><div class="col">${barre('Retour', f.c === 'violences')}${hero(f)}</div></div>${corps(f, contact(f))}`; },
+    mine: () => `<div class="col mine"><h1>Mes numéros</h1><div class="tuiles">${QJA.mesNumeros.map(([l, i, c], n) => `<div class="tuile" style="background:${c}"><label>${svg(i, 64)}<span>${l}</span><input type="tel" id="n${n}" data-n="${esc(l)}" value="${esc(nums[l] || '')}" placeholder="Ajouter" autocomplete="off"></label><div data-b="${esc(l)}">${appelMien(l)}</div></div>`).join('')}</div><p class="meta fin">Ils restent sur ce téléphone. Personne d’autre ne les voit.</p></div>`
+  };
+  const propre = v => String(v || '').replace(/[^\d+]/g, '');
+  const appelMien = l => propre(nums[l]).length > 1 ? `<a class="call" href="tel:${propre(nums[l])}">${svg('phone', 24, '#FFC93C', '#fff')}Appeler</a>` : '';
+  function contact(f) {
+    if (f.par === 'antipoison') {
+      const d = QJA.deps.find(x => x[0] === dep), [ville, n] = QJA.centres[d ? d[2] : 'paris'];
+      return `<p class="who">Centre antipoison de ${ville}</p>${gros(n)}${selDep('Mon département')}<p class="meta">Tous les centres répondent, où que vous soyez.</p>`;
+    }
+    if (f.par === 'enedis') {
+      const n = dep && enedis(dep);
+      return `<p class="who">${f.who}</p>${n ? gros(n, f.who) : dep ? '<p class="alt">Ici, le réseau n’est pas géré par Enedis. Le numéro de dépannage est sur votre facture d’électricité.</p>' : ''}${selDep('Choisir mon département')}`;
+    }
+    if (f.mine) {
+      const m = ['Urgence eau', 'Plombier'].filter(l => appelMien(l));
+      return `<p class="who">${f.who}</p>${m.map(l => `<a class="call" href="tel:${propre(nums[l])}">${svg('phone', 34, '#FFC93C', '#fff')}<span>${l}</span></a>`).join('')}<a class="${m.length ? 'second' : 'call'}" href="#mes-numeros">${m.length ? '' : svg('note-pencil', 34, '#FFC93C', '#fff')}<span>${m.length ? 'Modifier mes numéros' : 'Mes numéros'}</span></a>`;
+    }
+  }
+
+  function dessiner(garder) {
+    $('main').innerHTML = VUES[ecran.e](ecran);
+    $('nav').querySelectorAll('a').forEach((a, i) => { (ecran.e === 'mine') === !!i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    if (!garder) scrollTo(0, 0);
+  }
+  /* Les écrans délicats ne laissent aucune trace dans l'adresse ni dans l'historique : « retour » ramène à l'accueil */
+  const adresse = s => s.e === 'fiche' && !secret(s) ? `#f${s.id}` : s.e === 'mine' ? '#mes-numeros' : location.pathname + location.search.replace(/[?&]s=\w+/, '');
+  function aller(s, remplacer) {
+    const avant = ecran; if (s.e !== 'home') q = '';
+    ecran = s; if (secret(s)) delicat = true;
+    const place = remplacer || secret(avant), n = (history.state?.n || 0) + (place ? 0 : 1);
+    history[place ? 'replaceState' : 'pushState']({ ...(secret(s) ? { e: 'home' } : s), n }, '', adresse(s));
+    dessiner(); if (s.e === 'fiche' && !secret(s)) compte(`f_${s.id}`);
+  }
+  function fuir() { cache = true; q = ''; ecran = { e: 'home' }; history.replaceState({ e: 'home' }, '', location.pathname); dessiner(); $('courses').hidden = false; document.title = 'Liste de courses'; }
+  const depuisAdresse = () => { const h = location.hash.slice(1), f = /^f(\d+)$/.exec(h); return f && parId(f[1]) ? { e: 'fiche', id: +f[1] } : h === 'mes-numeros' ? { e: 'mine' } : { e: 'home' }; };
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('a,button'); if (!t) return; const d = t.dataset;
+    if (d.f) { e.preventDefault(); aller({ e: 'fiche', id: +d.f }); }
+    else if (d.c) { e.preventDefault(); aller({ e: 'cat', k: d.c }); }
+    else if ('retour' in d) { const f = ecran.e === 'fiche' && parId(ecran.id); f && f.c === 'violences' ? aller({ e: 'cat', k: 'violences' }, true) : secret(ecran) ? aller({ e: 'home' }, true) : history.state?.n ? history.back() : aller({ e: 'home' }); }
+    else if ('fuir' in d) fuir();
+    else if (d.rouvrir !== undefined) { cache = false; $('courses').hidden = true; document.title = TITRE; dessiner(); }
+    else if ('partage' in d) { const x = { title: 'Qui j’appelle ?', text: 'Le bon numéro et les premiers gestes, sans chercher.', url: location.origin + location.pathname }; navigator.share ? navigator.share(x).catch(() => {}) : navigator.clipboard?.writeText(x.url).then(() => { t.textContent = 'Lien copié'; }).catch(() => {}); }
+    else if (t.getAttribute('href') === '#mes-numeros') { e.preventDefault(); aller({ e: 'mine' }); }
+    else if (t.getAttribute('href') === '#') { e.preventDefault(); aller({ e: 'home' }); }
+    else if ('appel' in d && ecran.e === 'fiche' && !secret(ecran)) compte(`a_${ecran.id}`);
+  });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'q') { q = t.value; const r = chercher(q); $('cats').hidden = !!r; $('res').innerHTML = resultats(); }
+    else if (t.dataset.n) { const l = t.dataset.n; if (t.value.trim()) nums[l] = t.value.trim(); else delete nums[l]; ecrire('qui-j-appelle-numeros', nums); document.querySelector(`[data-b="${l}"]`).innerHTML = appelMien(l); }
+  });
+  document.addEventListener('change', e => { if (e.target.id === 'dep') { dep = e.target.value; ecrire('qui-j-appelle-dep', dep); if (ecran.e === 'fiche') dessiner(true); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'q') e.target.blur(); });
+  addEventListener('popstate', e => { if (cache) return; const s = e.state || depuisAdresse(); ecran = !VUES[s.e] || secret(s) ? { e: 'home' } : s; q = ''; dessiner(); });
+
+  $('urg').innerHTML = urgences();
+  $('nav').innerHTML = `<div><a href="#">${svg('house-line', 30)}Accueil</a><a href="#mes-numeros">${svg('phone', 30)}Mes numéros</a></div>`;
+  if (location.hash === '#liste') { delicat = true; fuir(); }
+  else {
+    if (location.hash === '#moi' && window.CNT) { CNT.moi(); history.replaceState(null, '', location.pathname); }
+    const s = depuisAdresse(); if (secret(s)) { delicat = true; ecran = s; history.replaceState({ e: 'home' }, '', location.pathname); } else { ecran = s; history.replaceState(s, '', adresse(s)); }
+    dessiner(); if (window.CNT && !delicat) CNT.visit(); if (s.e === 'fiche') compte(`f_${s.id}`);
+  }
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
