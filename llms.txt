@@ -1,6 +1,6 @@
 # Qui j’appelle ?
 
-> Application web gratuite, en français, qui donne le bon numéro à appeler en France selon la situation, avec le prix, les horaires et les premiers gestes. Numéros contrôlés le 29 décembre 2026.
+> Application web gratuite, en français, qui donne le bon numéro à appeler en France selon la situation, avec le prix de l’appel, les horaires et les premiers gestes. Numéros contrôlés le 29 décembre 2026.
 
 ## Urgences
 
