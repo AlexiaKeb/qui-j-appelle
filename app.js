@@ -29,7 +29,8 @@
 
   function resultats() {
     const r = chercher(q);
-    return `<h2>${r ? 'Résultats' : 'Les plus courants'}</h2><div class="rows">${(r || [17, 18, 14, 15].map(parId)).map(rang).join('')}</div>${r && !r.length ? '<p class="vide">Rien trouvé. Essayez un mot plus simple. En cas de danger, appelez le <a href="tel:112">112</a>.</p>' : ''}`;
+if (!r) return '';
+    return `<h2>Résultats</h2><div class="rows">${r.map(rang).join('')}</div>${r.length ? '' : '<p class="vide">Rien trouvé. Essayez un mot plus simple. En cas de danger, appelez le <a href="tel:112">112</a>.</p>'}`;
   }
   const VUES = {
     home: () => `<div class="col home"><div class="tete"><h1>Qui j’appelle&nbsp;?</h1>${selDep('Mon dépt')}</div>
