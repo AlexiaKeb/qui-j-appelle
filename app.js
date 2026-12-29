@@ -113,11 +113,14 @@ if (!r) return '';
 
   /* Micro : le téléphone écrit ce qu'on dit dans la recherche. S'il refuse (appli installée sur iPhone, autorisation…), on guide vers le micro du clavier */
   const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let micro = null, microNon = !Reco;
+  const UA = navigator.userAgent, iOS = /iPhone|iPad|iPod/.test(UA) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  /* iPhone : Apple ne laisse le micro qu'à Safari, ni aux autres navigateurs ni à l'appli posée sur l'écran d'accueil */
+  const safari = /Version\/[\d.]+.*Safari/.test(UA) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA|DuckDuckGo|FBAN|FBAV|Instagram/.test(UA) && !navigator.standalone;
+  let micro = null, microNon = !Reco || iOS && !safari;
   function etatMicro(oui) { const b = document.querySelector('[data-micro]'), z = $('q'); if (!b || !z) return; b.classList.toggle('actif', oui); b.innerHTML = oui ? svg('stop', 28, '#fff', '#fff') : svg('microphone', 28, '#FFC93C', '#fff'); b.setAttribute('aria-label', oui ? 'Arrêter le micro' : 'Parler au lieu d’écrire'); z.placeholder = oui ? 'Parlez, j’écoute…' : 'Que se passe-t-il ?'; }
   function finMicro() { if (!micro) return; const m = micro; micro = null; clearTimeout(m.garde); try { m.r.abort(); } catch (e) {} etatMicro(false); }
-  function ditMicro(t) { const a = $('aidemicro'); if (a) { a.textContent = t; a.hidden = !t; } }
-  function guideClavier() { ditMicro('Le micro ne marche pas ici. Touchez la barre de recherche, puis le petit micro de votre clavier.'); $('q')?.focus(); }
+  function ditMicro(t) { const a = $('aidemicro'); if (a) { a.innerHTML = t; a.hidden = !t; } }
+  function guideClavier() { $('q')?.focus(); ditMicro(`<span class="touche">${svg('microphone', 26)}</span><span>Touchez ce micro ${iOS ? 'en bas à droite de' : 'sur'} votre clavier, puis parlez.</span>`); }
   function parler() {
     if (micro) return finMicro();
     taire(); ditMicro(''); if (microNon) return guideClavier();
@@ -129,7 +132,7 @@ if (!r) return '';
     r.onerror = e => { if (micro !== m) return; if (e.error === 'no-speech') { finMicro(); ditMicro('Je n’ai rien entendu. Touchez le micro et réessayez.'); } else if (e.error !== 'aborted') refus(); };
     r.onend = () => { if (micro !== m) return; finMicro(); if (!entendu) ditMicro('Je n’ai rien entendu. Touchez le micro et réessayez.'); };
     $('q').value = ''; $('q').dispatchEvent(new Event('input', { bubbles: true })); etatMicro(true);
-    m.garde = setTimeout(refus, 15000);
+    m.garde = setTimeout(refus, 8000);
     try { r.start(); } catch (e) { refus(); }
   }
   addEventListener('pagehide', finMicro); document.addEventListener('visibilitychange', () => document.hidden && finMicro());
