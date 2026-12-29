@@ -13,7 +13,9 @@
 ## Danger
 
 - [Quelqu’un fait un malaise ou est gravement blessé](https://alexiakeb.github.io/quijappelle/numero/malaise-blessure-grave/) : Samu, 15
-- [Il y a le feu ou un accident](https://alexiakeb.github.io/quijappelle/numero/feu-accident-pompiers/) : Pompiers, 18
+- [Il y a le feu ou une explosion](https://alexiakeb.github.io/quijappelle/numero/feu-accident-pompiers/) : Pompiers, 18
+- [J’ai vu un accident sur la route](https://alexiakeb.github.io/quijappelle/numero/temoin-accident-route/) : Les secours, 112
+- [J’ai vu un accident sur l’autoroute](https://alexiakeb.github.io/quijappelle/numero/temoin-accident-autoroute/) : Borne orange, appli SOS Autoroute, sinon, 112
 - [On m’agresse, ou on cambriole en ce moment](https://alexiakeb.github.io/quijappelle/numero/agression-cambriolage-en-cours/) : Police ou gendarmerie, 17
 - [Je ne peux pas parler ou entendre](https://alexiakeb.github.io/quijappelle/numero/urgence-par-sms-114/) : Urgence par SMS, tchat ou visio, 114
 - [Quelqu’un a avalé un produit dangereux](https://alexiakeb.github.io/quijappelle/numero/centre-antipoison/)

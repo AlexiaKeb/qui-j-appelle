@@ -1,5 +1,5 @@
 /* Hors connexion : l'appli reste utilisable. En ligne, on prend toujours la version du site ; la copie ne sert qu'en secours. */
-const V = 'qja-d817a83929', FICHIERS = ['./', 'style.css', 'icones.js', 'donnees.js', 'rendu.js', 'config.js', 'compte.js', 'app.js', 'fonts/archivo.woff2', 'logo.svg', 'manifest.webmanifest'];
+const V = 'qja-e4cb393d5f', FICHIERS = ['./', 'style.css', 'icones.js', 'donnees.js', 'rendu.js', 'config.js', 'compte.js', 'app.js', 'fonts/archivo.woff2', 'logo.svg', 'manifest.webmanifest'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(FICHIERS.map(f => new Request(f, { cache: 'reload' }))))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('qja-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
