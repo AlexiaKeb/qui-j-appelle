@@ -18,6 +18,8 @@ const tete = ({ t, d, u, p, extra = '', ref = '' }) => `<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com https://chacunsapart-app.fr https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://chacunsapart-app.fr; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://chacunsapart-app.fr https://*.gouv.fr https://cdn.jsdelivr.net; frame-src https://*.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(d)}">${PROVISOIRE && !ref.includes('robots') ? '\n<meta name="robots" content="noindex">' : ''}${ref}
